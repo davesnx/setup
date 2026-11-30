@@ -37,7 +37,10 @@ _instant_prompt_pwd() {
 
   # Print the prompt immediately
   # Format: yellow path, newline, green arrow
-  print -Pn "%F{yellow}${REPLY}%f\n%F{green}${prompt_char}%f "
+  local host=''
+  [[ -n $SSH_CONNECTION ]] && host='%F{red}%n@%m%f '
+
+  print -Pn "${host}%F{yellow}${REPLY}%f\n%F{green}${prompt_char}%f "
 }
 
 # Function called after .zshrc finishes to "finalize" the prompt

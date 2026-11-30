@@ -29,7 +29,10 @@ prompt_setup() {
   zstyle ':zim:git-info:dirty' format ' %F{yellow}'
   zstyle ':zim:git-info:keys' format 'prompt' '%F{cyan}%b%c%C%D'
 
-  PS1='%F{yellow}${_prompt_pwd}${_prompt_git}%f
+  local host=''
+  [[ -n $SSH_CONNECTION ]] && host='%F{red}%n@%m%f '
+
+  PS1="$host"'%F{yellow}${_prompt_pwd}${_prompt_git}%f
 '"${prompt_setup_status} "
   export RPS1=''
 }
