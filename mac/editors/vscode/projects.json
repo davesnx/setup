@@ -165,6 +165,15 @@
 		"enabled": true
 	},
 	{
+		"name": "febox1: dune-release-action",
+		"rootPath": "vscode-remote://ssh-remote+nspawn/home/me/workplace/davesnx/dune-release-action",
+		"paths": [],
+		"tags": [
+			"personal"
+		],
+		"enabled": true
+	},
+	{
 		"name": "febox1: silica",
 		"rootPath": "vscode-remote://ssh-remote+nspawn/home/me/workplace/davesnx/silica",
 		"paths": [],
