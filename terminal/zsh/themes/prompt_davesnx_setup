@@ -10,18 +10,34 @@ prompt_short_pwd() {
   fi
 }
 
+prompt_preexec() {
+  typeset -gi _prompt_cmd_start=$SECONDS
+}
+
 # Computed once per prompt, so PS1 expands variables and forks nothing.
 prompt_precmd() {
   (( ${+functions[git-info]} )) && git-info
   prompt_short_pwd
-  typeset -g _prompt_pwd=$REPLY _prompt_git=''
+  typeset -g _prompt_pwd=$REPLY _prompt_git='' _prompt_took=''
   [[ -n ${git_info} ]] && _prompt_git="%F{white} on ${(e)git_info[prompt]}"
+  if (( ${+_prompt_cmd_start} )); then
+    local -i t=$(( SECONDS - _prompt_cmd_start ))
+    unset _prompt_cmd_start
+    if (( t >= 5 )); then
+      local took=
+      (( t >= 3600 )) && took+="$(( t / 3600 ))h"
+      (( t >= 60 )) && took+="$(( t / 60 % 60 ))m"
+      [[ -z $_prompt_git ]] && _prompt_took=' '
+      _prompt_took+="%F{white}took %F{magenta}${took}$(( t % 60 ))s"
+    fi
+  fi
 }
 
 prompt_setup() {
   local prompt_setup_status="%(?:%F{green}$FIRST_CHARACTER:%F{red}$FIRST_CHARACTER)%b"
 
   autoload -Uz add-zsh-hook && add-zsh-hook precmd prompt_precmd
+  add-zsh-hook preexec prompt_preexec
 
   zstyle ':zim:git-info:branch' format '%F{green}%b'
   zstyle ':zim:git-info:commit' format '%c'
@@ -32,7 +48,7 @@ prompt_setup() {
   local host=''
   [[ -n $SSH_CONNECTION ]] && host='%F{red}%n@%m%f '
 
-  PS1="$host"'%F{yellow}${_prompt_pwd}${_prompt_git}%f
+  PS1="$host"'%F{yellow}${_prompt_pwd}${_prompt_git}${_prompt_took}%f
 '"${prompt_setup_status} "
   export RPS1=''
 }
