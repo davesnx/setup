@@ -24,6 +24,11 @@
         "-y",
         "@r-huijts/strava-mcp-server"
       ]
+    },
+    "slack": {
+      "type": "remote",
+      "enabled": false,
+      "url": "https://slack.ahrefs.dev/mcp"
     }
   }
 }

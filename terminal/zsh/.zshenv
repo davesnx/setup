@@ -43,3 +43,4 @@ if [ -n "$SSH_CONNECTION" ]; then
     add-zsh-hook precmd _setup_agent_link
   fi
 fi
+. "$HOME/.cargo/env"

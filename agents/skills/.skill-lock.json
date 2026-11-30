@@ -87,6 +87,16 @@
       "skillFolderHash": "29d5d60c2b8a88c1786d7bbdbbfa37e44b64f6a5",
       "installedAt": "2026-09-04T08:58:34.386Z",
       "updatedAt": "2026-09-04T08:58:34.386Z"
+    },
+    "visual-explainer": {
+      "source": "nicobailon/visual-explainer",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/nicobailon/visual-explainer.git",
+      "commit": "916b21212eac7ed002d00ef5dd12695099775521",
+      "skillPath": "plugins/visual-explainer/SKILL.md",
+      "skillFolderHash": "4cf4981dff7a2606557bb18cb0bdf57edffb7944",
+      "installedAt": "2026-11-26T14:22:09.455Z",
+      "updatedAt": "2026-11-26T14:22:09.455Z"
     }
   },
   "lastSelectedAgents": [

@@ -60,6 +60,14 @@
         "BUILDKITE_API_TOKEN": "{env:BUILDKITE_TOKEN}",
         "BUILDKITE_ORG_SLUG": "ahrefs"
       }
+    },
+    "slack": {
+      "type": "remote",
+      "enabled": true,
+      "url": "https://slack.ahrefs.dev/mcp",
+      "oauth": {
+        "callbackPort": 25125
+      }
     }
   }
 }

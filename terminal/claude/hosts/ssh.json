@@ -54,6 +54,10 @@
         "BUILDKITE_API_TOKEN": "${BUILDKITE_TOKEN}",
         "BUILDKITE_ORG_SLUG": "ahrefs"
       }
+    },
+    "slack": {
+      "type": "http",
+      "url": "https://slack.ahrefs.dev/mcp"
     }
   }
 }
