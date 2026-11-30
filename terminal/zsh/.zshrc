@@ -8,6 +8,7 @@ setopt HIST_IGNORE_ALL_DUPS # Remove older command from the history if a duplica
 setopt HIST_REDUCE_BLANKS # Remove superfluous blanks before recording entry.
 setopt hist_ignore_space # ignore commands that start with space
 setopt HIST_IGNORE_DUPS # Don't record an entry that was just recorded again.
+setopt SHARE_HISTORY
 bindkey -e # Set editor default keymap to emacs (`-e`) or vi (`-v`)
 
 setopt nonomatch
@@ -55,6 +56,10 @@ export MANPAGER='less -X'
 export FZF_DEFAULT_OPTS="--color=bg+:24 --reverse --height 40% --history=$HOME/.fzf_history"
 export FORGIT_LOG_FZF_OPTS="--no-height"
 export FZF_COMPLETION_OPTS='+c -x'
+for _fd in fd fdfind; do
+  (( ${+commands[$_fd]} )) && export FZF_DEFAULT_COMMAND="$_fd --type f --hidden --strip-cwd-prefix --exclude .git" && break
+done
+unset _fd
 
 # ------------------------------
 # Post-init module configuration
