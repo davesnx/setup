@@ -120,6 +120,9 @@ Adapted from [Verification Before Completion](https://www.skills.sh/obra/superpo
 - When `git status` shows uncommitted work you did not make, another session
   may be active in the checkout. Do not stage, commit, or rewrite that work.
   Move your task to its own worktree and commit only your own paths there.
+- Before you work in a worktree, `cd` into it in its own command, or use the
+  harness worktree tool. Do not reach it with `git -C` or absolute paths: the
+  status line shows the branch of the session folder.
 
 ## Orchestration
 
