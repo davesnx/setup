@@ -263,10 +263,10 @@ function getSessionTitle(transcriptPath: string | undefined): string {
   return aiTitle;
 }
 
-function getGitDiffStats(): { additions: number; deletions: number } {
+function getGitDiffStats(cwd: string): { additions: number; deletions: number } {
   try {
     const result = spawnSync("git", ["diff", "--numstat"], {
-      cwd: process.cwd(),
+      cwd,
       stdio: ["ignore", "pipe", "ignore"],
     });
     if (result.status === 0) {
@@ -292,11 +292,11 @@ function getGitDiffStats(): { additions: number; deletions: number } {
   return { additions: 0, deletions: 0 };
 }
 
-function getGitBranch(): string {
+function getGitBranch(cwd: string): string {
   // Get current git branch if git branch available
   try {
     const result = spawnSync("git", ["rev-parse", "--abbrev-ref", "HEAD"], {
-      cwd: process.cwd(),
+      cwd,
       stdio: ["ignore", "pipe", "ignore"],
     });
     if (result.status === 0) {
@@ -322,27 +322,13 @@ function getClaudeVersion(): string {
   return "";
 }
 
-function formatCurrentDir(currentDir: string): string {
-  if (!currentDir) return "";
-
-  const homeDir = process.env.HOME || process.env.USERPROFILE || "";
-  if (!homeDir || !currentDir.startsWith(homeDir)) {
-    // Return only the last directory name for paths outside home directory
-    const pathParts = currentDir.split("/").filter((part) => part !== "");
-    return pathParts[pathParts.length - 1] || currentDir;
-  }
-
-  // Get relative path from home directory
-  const relativePath = currentDir.slice(homeDir.length).replace(/^\//, "");
-  const pathParts = relativePath.split("/").filter((part) => part !== "");
-
-  // Return ~ for home directory itself
-  if (pathParts.length === 0) {
-    return "~";
-  }
-
-  // Return only the last directory name
-  return pathParts[pathParts.length - 1];
+function shortPwd(dir: string): string {
+  const home = process.env.HOME || "";
+  const path =
+    home && (dir === home || dir.startsWith(`${home}/`)) ? `~${dir.slice(home.length)}` : dir;
+  const parts = path.split("/");
+  const head = parts.slice(0, -2).map((part) => part.slice(0, part.startsWith(".") ? 2 : 1));
+  return [...head, ...parts.slice(-2)].join("/");
 }
 
 async function main() {
@@ -374,15 +360,14 @@ async function main() {
   const modelName = getModelDisplayName(data.model?.display_name);
 
   const tokensDisplay = formatTokens(totalTokens);
-  const gtitBranch = getGitBranch();
-  const diffStats = getGitDiffStats();
+  const cwd = data.workspace?.current_dir || data.cwd || process.cwd();
+  const gtitBranch = getGitBranch(cwd);
+  const diffStats = getGitDiffStats(cwd);
   const gitStats =
     gtitBranch && (diffStats.additions > 0 || diffStats.deletions > 0)
       ? ` (+${diffStats.additions}, -${diffStats.deletions})`
       : "";
-  // current dir show last 2 depth from user home with … icon
-
-  const currentDir = formatCurrentDir(data.workspace?.current_dir || "");
+  const currentDir = shortPwd(cwd);
   const usageCostUsd = `${(data.cost?.total_cost_usd || 0).toFixed(2)} USD`;
   const claudeVersion = getClaudeVersion();
   const outputStyle = data.output_style?.name || "";
