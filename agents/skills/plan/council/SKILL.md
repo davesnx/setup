@@ -57,7 +57,9 @@ Keep launch prompts short enough that task titles stay compact. If a long brief 
 
 ### 4. Ask for structured reports
 
-Ask every council member to return:
+Have each member write its full report to its own file outside the repository, such as
+the session scratch directory, and return the path with a short summary. Tell read-only
+members that this report is the one file they may write. The report covers:
 
 1. exact file paths, symbols, docs, or evidence inspected;
 2. the current behavior or current implementation;
@@ -71,13 +73,16 @@ Encourage independence. Do not share one child’s findings with the others unle
 
 ### 5. Collect reports
 
-Read completion messages as they arrive. Do not rely on lifecycle success alone; the useful output is in the child’s report.
+Read completion messages as they arrive. Do not rely on lifecycle success alone; read each report file in full.
 
 If a report is missing key evidence or makes an unsupported claim, send a focused follow-up question to that same child rather than launching a replacement. Reuse existing children for follow-ups because they retain context.
 
 ### 6. Synthesize the recommendation
 
-Compare the reports by evidence quality, not by vote count. In the final answer:
+Work from the full reports, not their summaries. Compare them by evidence quality, not by
+vote count. Check each claim that the recommendation depends on against its source. When
+it depends on a guess that a small test can settle, run the test first, within the
+council's edit limits. In the final answer:
 
 - lead with the recommendation;
 - call out consensus and disagreements;
@@ -85,38 +90,7 @@ Compare the reports by evidence quality, not by vote count. In the final answer:
 - explicitly address the user’s stated concern;
 - include relevant file paths/symbols without overloading the answer;
 - distinguish “do now” from optional future hardening;
-- mention confidence and material unknowns.
+- mention confidence and material unknowns;
+- keep child agent IDs out of it unless the user asks.
 
 Prefer a concise decision memo over a transcript summary. The user needs the distilled recommendation, not every intermediate detail.
-
-## Final answer template
-
-Use this shape unless the task calls for something different:
-
-```markdown
-## Recommendation
-
-[One or two sentences with the decision.]
-
-## Why
-
-- [Key reason 1]
-- [Key reason 2]
-- [Key reason 3]
-
-## Tradeoffs and risks
-
-- [Risk or caveat]
-- [Testing/rollout implication]
-
-## Final call
-
-[Concrete next step: merge current change, pursue alternative, hybrid, run tests, etc.]
-```
-
-## Practical notes
-
-- If the council is read-only, tell children not to modify files, commit, create branches, or open PRs.
-- If the council involves PR or branch work, follow the repository’s normal version-control rules and use isolated worktrees for parallel local edits.
-- If the council is about code review feedback, mark review comments resolved only after the underlying issue is actually addressed.
-- Do not expose internal child agent IDs in user-facing summaries unless the user explicitly asks for them.
