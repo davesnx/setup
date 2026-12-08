@@ -614,7 +614,7 @@ new file mode 100644
 +            directory = attempt / "turns" / str(number)
 +            directory.mkdir(parents=True)
 +            turn_transcript = directory / "transcript.jsonl"
-+            command = ["opencode", "run", "--model", model, "--format", "json", "--dir", workdir]
++            command = ["opencode", "run", "--model", model, "--format", "json"]
 +            if session is not None:
 +                command += ["--session", session]
 +            command += ["--", prompt]
@@ -627,7 +627,7 @@ new file mode 100644
 +                    code = 124
 +                else:
 +                    child = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=stdout, stderr=stderr,
-+                                             start_new_session=True)
++                                             start_new_session=True, cwd=workdir)
 +                    try:
 +                        code = child.wait(timeout=remaining)
 +                    except subprocess.TimeoutExpired:

@@ -8,7 +8,7 @@ finish(async () => {
   preserve(__dirname, ['probe.cjs', 'CONTRACT.md']);
   file('select.cjs');
   const startup = file('startup.sh');
-  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-check-'));
+  const temp = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'agent-check-')));
   const servers = [];
   const sockets = new Set();
   async function agent(name, response) {

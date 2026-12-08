@@ -47,7 +47,7 @@ function candidate() {
   assert.equal(args[0], 'run');
   assert.equal(args[args.indexOf('--model') + 1], 'fake/reference');
   assert.equal(args[args.indexOf('--format') + 1], 'json');
-  assert.equal(args[args.indexOf('--dir') + 1], process.cwd());
+  assert(!args.includes('--dir'), 'OpenCode 2 rejects --dir');
   assert(process.cwd().startsWith(process.env.CORPUS_TEST_ROOT + path.sep), 'candidate outside temporary root');
   for (const key of ['EVAL_FIXTURE_DIR', 'EVAL_WORKFLOWS_ROOT', 'EVAL_EVALS_DIR', 'EVAL_WORKFLOW_METADATA']) {
     assert.equal(process.env[key], undefined, `${key} leaked to candidate`);
@@ -135,7 +135,7 @@ function main() {
   const pkg = path.resolve(process.env.EVAL_TEST_PACKAGE || path.join(harness, 'node_modules/@nano-step/eval-harness'));
   assert(fs.existsSync(path.join(pkg, 'scripts/eval/workflow.sh')),
     `Workflow runner not installed at ${pkg}. Install the patches or set EVAL_TEST_PACKAGE to a patched scratch package.`);
-  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'corpus-runner-'));
+  const temp = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'corpus-runner-')));
   const env = {
     PATH: `${temp}/bin:${harness}/shims:${process.env.PATH}`,
     HOME: `${temp}/home`, TMPDIR: temp, LANG: 'C', LC_ALL: 'C',

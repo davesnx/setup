@@ -272,6 +272,10 @@ npm --prefix terminal/bin/eval-harness test
 npm --prefix terminal/bin/eval-harness run test:upstream
 ```
 
+On macOS, prefix both commands with `TMPDIR=/tmp`. The `agent-recovery` task
+creates Unix sockets, and the default temporary directory exceeds the 104-byte
+limit on their paths.
+
 These tests use temporary files and model stubs. They do not make live model
 requests. The upstream command runs every
 upstream shell test with guards against unintended model/network commands.
