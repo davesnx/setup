@@ -16,6 +16,9 @@ or bullet note until the author requests prose.
 ## Check the order
 
 - State what each section adds that the previous one did not.
+- Cover the headings. Each section should answer a question the previous one raised,
+  or set up the next. If only the headings hold the order together, find the missing
+  link, or choose the list form on purpose.
 - Move background to the first place the reader needs it.
 - Combine repeated arguments unless the later one adds evidence or a condition.
 - Include the strongest relevant objection and the support needed to answer it.

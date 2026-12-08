@@ -42,7 +42,7 @@ Replace with plain language.
 | Unpack (analysis) | Explain, examine |
 | Lean into | Accept, embrace |
 | Landscape (context) | Situation, field |
-| Game-changer | Significant, important |
+| Game-changer | What changed, if the source says; otherwise cut |
 | Double down | Commit, increase |
 | Deep dive | Analysis, examination |
 | Take a step back | Reconsider |

@@ -14,7 +14,24 @@ Let length follow the work the passage needs to do. A long introduction can esta
 necessary context; a short one can get directly to a question. Split a paragraph
 when its ideas become hard to follow, not after a fixed number of sentences.
 
+Run the swap test: could this paragraph sit unchanged in someone else's post on the
+same topic? If it could, and the reader does not need it as background, replace it
+with the author's measurement, anecdote, objection, or change of mind from the
+material. If the material has none, ask or cut. Do not polish it.
+
 ## Clarity and specificity
+
+Use ordinary words and simple sentences, so the reader's effort goes to the ideas.
+Many readers know the subject better than they know English. A hard topic needs its
+technical terms, not hard words around them. Keep an ornate word or a complex
+sentence only when it is a deliberate choice.
+
+When a passage resists simplifying, write its point in one plain sentence. If nothing
+is left, the passage had no point: ask the author what they meant, or cut it.
+
+Keep the author's stance. Balance that they did not express reads as evasion. Keep a
+hedge that marks real doubt; when a hedge only softens a claim the author supports,
+propose removing it.
 
 Use concrete details from the material when an abstract statement leaves the reader
 unsure what happened or why it matters. Ask for missing examples or mark the gap.
@@ -48,9 +65,13 @@ requested or when a real choice about meaning or emphasis would help the author.
 Explain that choice without a fixed number of options.
 
 The opening should give this reader a reason to continue: a question, useful
-context, an observation, or a scene can do that. It need not promise a revelation.
-The ending should fit what the body establishes. A result, limitation, unresolved
-question, or quiet stopping point can work without a summary or call to action.
+context, an observation, a number, or a scene can do that. It need not promise a
+revelation. A dictionary definition or a statement of what the post will cover
+rarely does it; start with the first thing the reader would want to know.
+
+End when the thought is complete. A result, limitation, unresolved question, or
+return to a concrete detail from the body can work without a summary or call to
+action. An abrupt ending is better than vague optimism or a line written to be quoted.
 
 ## When the piece is not working
 

@@ -18,9 +18,9 @@
 > "It turns out that most teams struggle with alignment. The uncomfortable truth is that nobody wants to admit they're confused. And that's okay."
 
 **After:**
-> "Most teams struggle with alignment. Nobody wants to admit confusion, although being confused is acceptable."
+> "Most teams struggle with alignment. Nobody wants to admit they're confused, but it's okay to be."
 
-**Changes:** Preserved the quantifier, both observations, and the conclusion while removing throat-clearing.
+**Changes:** Preserved the quantifier, both observations, the conclusion, and the conversational tone while removing throat-clearing.
 
 ---
 
@@ -30,7 +30,7 @@
 > "In today's fast-paced landscape, we need to lean into discomfort and navigate uncertainty with clarity. This matters because your competition isn't waiting."
 
 **After:**
-> "The situation changes quickly. We need to accept discomfort and handle uncertainty with clarity because your competition is not waiting."
+> "Things change fast. We need to accept discomfort and stay clear when we're uncertain, because your competition isn't waiting."
 
 **Changes:** Replaced business jargon while retaining each original claim.
 

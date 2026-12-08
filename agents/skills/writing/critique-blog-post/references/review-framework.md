@@ -23,6 +23,10 @@ Check whether concepts arrive before the reader needs them and whether a missing
 step prevents a conclusion from following. Preserve the author's reasoning and
 sequence when they work; a standard story arc is not a requirement.
 
+Check that adjacent sentences and paragraphs connect. Where two statements sit side
+by side like an argument, try "because", "although", or "so" between them. If none
+fits without inventing the relationship, report the missing link.
+
 For repetition, compare both passages and identify what the second adds. A reminder,
 refrain, or return to an earlier question may be useful. Propose a cut or merge when
 the later passage adds nothing to the reader's understanding or experience.
@@ -52,6 +56,9 @@ Find ambiguous references, unexplained prerequisites, overloaded sentences, and
 abstract passages where the reader cannot tell what happened or why. Keep technical
 terms the intended audience needs. Depth and difficulty inherent in the topic are
 not writing errors; identify the avoidable obstacle.
+
+Restate a dense or ornate passage in one plain sentence. If nothing is left, report
+that the passage makes no point, not that it needs simpler words.
 
 ## Voice and editorial restraint
 

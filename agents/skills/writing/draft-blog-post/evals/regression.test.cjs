@@ -16,8 +16,10 @@ const YAML = process.env.EVAL_YAML_PARSER === 'ruby' ? {
   },
 } : require(path.join(root, 'terminal/bin/eval-harness/node_modules/yaml'));
 
+const skillDirectory = name => path.join(root, 'agents/skills', name === 'impeccable' ? 'design' : 'writing', name);
+
 function load(skill, name) {
-  const directory = path.join(root, 'agents/skills', skill, 'evals');
+  const directory = path.join(skillDirectory(skill), 'evals');
   return { ...YAML.parse(fs.readFileSync(path.join(directory, 'cases', `${name}.yaml`), 'utf8')), directory };
 }
 
@@ -49,7 +51,7 @@ function check(t, scenario, artifacts) {
 
 test('writing scenario metadata and fixtures stay valid', () => {
   for (const name of ['draft-blog-post', 'write-blog-post', 'critique-blog-post', 'impeccable']) {
-    const directory = path.join(root, 'agents/skills', name);
+    const directory = skillDirectory(name);
     const body = fs.readFileSync(path.join(directory, 'SKILL.md'), 'utf8');
     const frontmatter = YAML.parse(body.match(/^---\n([\s\S]*?)\n---/)[1]);
     assert.equal(frontmatter.name, name);

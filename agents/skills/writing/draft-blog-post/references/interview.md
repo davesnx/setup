@@ -1,6 +1,6 @@
 # Interview areas
 
-Use these areas for the outline interview. Ask only what the input leaves open, in batches of up to 3–5 questions, then follow up on the answers. Tell the author that shorthand answers, links, and an unstructured information dump are welcome.
+Use these areas for the outline interview. Ask only what the input leaves open, in batches of up to 3–5 questions, then follow up on the answers. Tell the author that shorthand answers, links, dictated transcripts, and an unstructured information dump are welcome. Talking a post through preserves the author's voice, so carry their distinctive phrases into the outline verbatim.
 
 When starting from a topic or thin outline, invite the author to unload relevant context without organizing it first. Useful context includes personal experience, technical constraints, failed alternatives, disputed claims, source material, publication timing, stakeholder concerns, and details that must survive editing. Read linked or local material with available tools rather than asking the author to repeat it.
 
@@ -14,15 +14,19 @@ When starting from a topic or thin outline, invite the author to unload relevant
 
 ## Area 2: Audience
 
-- Who is the ideal reader? (role, experience level, context)
-- What does the reader already know about this topic?
-- What does the reader believe that you might challenge or confirm?
+- Which one person are you writing to? (a colleague, a past version of you, someone who asked you about this)
+- What does that person already know, and which part of it is outdated or wrong?
+- What do they still need before your answer makes sense?
 - What would make the reader stop reading halfway through?
 - What would make the reader share this with someone?
 
 ## Area 3: Substance and claims
 
-- What's your core argument or thesis?
+- What do you claim, in one sentence that someone informed could dispute?
+- What happened to you, or what did you measure, that other writers on this topic don't have?
+- What did you get wrong, or change your mind about?
+- What is the best argument against you? Do you answer it or concede it?
+- Do you have a bias or a stake the reader should know about?
 - What evidence or experience supports this? (data, anecdotes, case studies, research)
 - Are there parts you're unsure about or where you're speculating?
 - Are there claims that need sources or caveats?

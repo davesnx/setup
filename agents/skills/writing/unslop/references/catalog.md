@@ -67,12 +67,12 @@ Removing patterns is half the job. Sterile writing can be just as generic, but p
 
 34. **Filler phrases.** "In order to" becomes "To". "Due to the fact that" becomes "Because". "It is important to note that" gets deleted. "At its core", "At the end of the day", "When it comes to", "The reality is" get deleted too.
 35. **Emphasis crutches.** "Full stop.", "Let that sink in.", "Make no mistake", "This matters because". Remove empty emphasis, but retain any causal explanation or conclusion attached to it.
-36. **Excessive hedging.** "could potentially possibly be argued that it might" becomes "may".
+36. **Excessive hedging.** "could potentially possibly be argued that it might" becomes "may". Reduce a stack to one hedge, not to none: "probably" and "I think" show a person with real doubt.
 37. **Generic conclusions.** "The future looks bright." Prefer specific plans or facts already present in the source. Remove unsupported optimism while preserving a concrete intended conclusion.
 
 ### Jargon
 
-38. **Abstract metaphor nouns.** Outside established domain usage, substrate, wedge, vector, locus, vantage, nexus, harness, bedrock, scaffolding, modality, paradigm, and gold-plating often have a plainer concrete word. "Substrate" may become "base". "Wedge in" may become "add". "Vector" may become "way" or "method". Preserve terms such as "API surface" and "language primitive" when they carry their accepted technical meaning.
+38. **Abstract metaphor nouns.** Outside established domain usage, substrate, wedge, vector, locus, vantage, nexus, harness, bedrock, scaffolding, modality, paradigm, and gold-plating often have a plainer concrete word. "Substrate" may become "base". "Wedge in" may become "add". "Vector" may become "way" or "method". The same applies to borrowed images such as "connective tissue" and "load-bearing assumption": say what the thing does. Preserve terms such as "API surface" and "language primitive" when they carry their accepted technical meaning.
 39. **Business jargon.** "Navigate challenges" becomes "handle". "Unpack" becomes "explain". "Lean into" becomes "accept". "Double down" becomes "commit". "Circle back" becomes "return to". Table of replacements in [phrases.md](phrases.md).
 
 ### Plain speech
@@ -90,6 +90,7 @@ Removing patterns is half the job. Sterile writing can be just as generic, but p
 47. **Dead metaphor repetition.** A useful metaphor can explain one point. Repeating it across the piece turns it into scaffolding for ideas that should stand on their own.
 48. **Historical analogy stacking.** Do not add companies or past technology shifts as borrowed authority. When editing an existing stack, preserve its substantive comparisons while removing repetitions that make the same claim.
 49. **One-point dilution.** Cut sections that restate the thesis with new wording but add no fact, condition, example, or consequence.
+50. **Unlinked claims.** "The benchmark is saturated. The model still fails in production." Two statements side by side imply an argument without making one. Try "because", "although", or "so" between them. Use the word when the source supports that relationship. Otherwise keep the statements separate, and flag the missing link in review mode. Plain sequences of facts are not arguments and need no connector.
 
 ## Check for false positives
 

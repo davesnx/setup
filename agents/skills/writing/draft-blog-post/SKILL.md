@@ -24,6 +24,17 @@ the point the author wants to make, and the experience or evidence behind it.
 Invite shorthand answers and unstructured notes. Ask follow-ups about gaps,
 tradeoffs, and what the reader should take away.
 
+State the main claim in one sentence that an informed reader could dispute. A
+subject lets the post drift; a claim gives each section something to support. For a
+tutorial or explanation, state what the reader will be able to do or understand.
+
+Collect what only this author can supply: what they did, measured, got wrong,
+changed their mind about, or will defend in public. Run the **swap test** on each
+section: could it sit unchanged in someone else's post on this topic? If it could,
+ask for the author's material, shrink it to the background the reader needs, or
+propose cutting it. When no section passes, say that the post lacks content and
+keep interviewing. Better structure or prose will not fix it.
+
 Keep author statements, checked sources, suggestions, and open questions distinct.
 An approved angle is a direction, not evidence for an event, motive, number, or
 cause. Ask for missing personal details; verify external facts from sources.
@@ -62,7 +73,7 @@ Write headings with short bullets beneath them. Adapt this shape to the post:
 
 - Reader: …
 - Reader already knows: …
-- Main point: …
+- Main claim or reader outcome, in one sentence: …
 
 ## Opening
 - Situation or question that starts the post
@@ -70,7 +81,7 @@ Write headings with short bullets beneath them. Adapt this shape to the post:
 
 ## [Descriptive section heading]
 - Point this section adds
-- Evidence or example, with its source
+- Evidence or example, with its source, in the author's own words where they exist
 - Concept to introduce before the next section needs it
 - [Q: Missing fact or author decision]
 

@@ -30,6 +30,10 @@ Check the whole post, including its title, captions, code, and ending:
 
 - **Promise and delivery:** Does the body answer the opening's question? Does the
   conclusion follow, or introduce a claim the body has not earned?
+- **Ownership:** Run the swap test: which passages could sit unchanged in someone
+  else's post on this topic? Required background passes. For the rest, name the kind
+  of author material that is missing. When most of the post fails, lead the review
+  with that: it is a content problem that prose edits cannot fix.
 - **Consistency:** Do statements, dates, numbers, definitions, or examples conflict?
   Quote both sides of a suspected contradiction and check whether scope explains it.
 - **Repetition:** Does a passage repeat a point without adding evidence, a condition,

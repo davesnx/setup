@@ -15,7 +15,7 @@ task. Treat verified recommendation details as constraints, not promises.
 
 1. State one core message.
 2. Name the audience that has a reason to care.
-3. Give concrete value through a fact, result, method, example, supported opinion, or useful question.
+3. Give concrete value through a fact, result, method, example, supported opinion, or useful question. Prefer what only this author can say. If anyone could have posted it, ask for their result, experience, or position.
 4. Make the post understandable without hidden context.
 5. Use the `unslop` skill to remove filler and vague hype. Separately remove harassment, manipulation, and engagement bait.
 6. Keep technical terms exact, but remove jargon used only to signal status.

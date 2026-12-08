@@ -40,6 +40,15 @@ Planning an asset does not mean it has been delivered.
 
 ## Revise the whole post
 
+Rewrite before you polish. Reorganize first: move the buried point to where the
+reader needs it, and cut passages the post works without, including well-written
+ones. Edit sentences after the order holds.
+
+Then compare with the author's original wording. Smoothing a rough, specific
+sentence into a generic one is a loss: restore the original and fix only what
+blocks the reader. Restore a joke, image, or reaction that the cuts removed if the
+passage now reads cold. Take it from the source; do not write a new one for the author.
+
 Check the introduction, title, and ending against the body. Keep them when they
 already work. The opening promises what the article delivers, and the ending
 follows from its evidence. An unresolved question can be an honest ending.
@@ -53,6 +62,9 @@ scope. Supply `VOICE.md` and relevant author samples when available. For David,
 also read unslop's `references/author-patterns.md`. Keep deliberate quirks, asides,
 and useful repetition. Judge changes against the source rather than an AI-detector
 score.
+
+Suggest that the author read the result aloud before publishing. Places where they
+stumble, or words they would not say to a colleague, need another edit.
 
 Check that required assets are delivered or explicitly waived, and report missing
 evidence or verification. If material gaps remain, return a partial draft with
