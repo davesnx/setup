@@ -6,6 +6,7 @@ command=$root/cursor-diff
 bash_bin=$BASH
 git_dir=$(dirname -- "$(type -P git)")
 scratch=$(mktemp -d "${TMPDIR:-/tmp}/cursor-diff-test.XXXXXXXX")
+scratch=$(CDPATH='' cd -- "$scratch" && pwd -P)
 trap 'rm -rf -- "$scratch"' EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
