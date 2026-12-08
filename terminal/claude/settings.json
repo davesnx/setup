@@ -192,7 +192,9 @@
   },
   "enabledPlugins": {
     "ponytail@ponytail": true,
-    "i-have-adhd@i-have-adhd": true
+    "i-have-adhd@i-have-adhd": true,
+    "plannotator@plannotator": true,
+    "plannotator-run@plannotator": true
   },
   "extraKnownMarketplaces": {
     "plannotator": {
