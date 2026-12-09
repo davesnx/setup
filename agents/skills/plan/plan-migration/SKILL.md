@@ -1,6 +1,6 @@
 ---
 name: plan-migration
-description: Plan a code migration from A to B, such as a native component to a design-system one, a framework upgrade, or an API rename, as chunks of the same kind of work with verification set up first. Writes a migration-plan file in .workplace/plans. Not for running the plan; use migrate. Not for database schema migrations.
+description: Plan a code migration from A to B, such as a native component to a design-system one, a framework upgrade, or an API rename, as chunks of the same kind of work with verification set up first. Writes a slug_PLAN.md file in .workplace/plans. Not for running the plan; use migrate. Not for database schema migrations.
 ---
 
 # Plan migration
@@ -38,8 +38,9 @@ Do not change source code here. The only file this skill writes is the plan.
 6. **Resolve the open questions.** Ask the user about each use that does not
    fit the rule and each mapping with no match. Write each answer into the
    plan. A question that stays open blocks the chunks it touches; mark them.
-7. **Write the plan** at `.workplace/plans/migration-plan-<slug>.md` with the
-   template below. Use a short kebab-case slug, such as `select-to-dropdown`.
+7. **Write the plan** at `.workplace/plans/<slug>_PLAN.md` with the template
+   below. Start the slug with `migrate-`, such as
+   `migrate-select-to-dropdown`, so `migrate` can find it.
 8. **Get approval.** Show the plan to the user. After approval, set `Status:
    approved`. `migrate` does not run a plan without it.
 
