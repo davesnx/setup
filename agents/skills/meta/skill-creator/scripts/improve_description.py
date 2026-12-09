@@ -24,7 +24,10 @@ def _call_claude(prompt: str, model: str | None, timeout: int = 300) -> str:
     body and can easily exceed comfortable argv length.
     """
     validate_claude_model(model)
-    cmd = ["claude", "-p", "--output-format", "text"]
+    cmd = [
+        "claude", "-p", "--output-format", "text",
+        "--safe-mode", "--tools", "", "--no-session-persistence",
+    ]
     if model:
         cmd.extend(["--model", model])
 
@@ -46,6 +49,14 @@ def _call_claude(prompt: str, model: str | None, timeout: int = 300) -> str:
             f"claude -p exited {result.returncode}\nstderr: {result.stderr}"
         )
     return result.stdout
+
+
+def _parse_description(text: str) -> str:
+    match = re.search(r"<new_description>(.*?)</new_description>", text, re.DOTALL)
+    description = match.group(1).strip().strip('"') if match else ""
+    if not description:
+        raise RuntimeError("Claude returned no <new_description> text")
+    return description
 
 
 def improve_description(
@@ -137,8 +148,7 @@ Please respond with only the new description text in <new_description> tags, not
 
     text = _call_claude(prompt, model)
 
-    match = re.search(r"<new_description>(.*?)</new_description>", text, re.DOTALL)
-    description = match.group(1).strip().strip('"') if match else text.strip().strip('"')
+    description = _parse_description(text)
 
     transcript: dict = {
         "iteration": iteration,
@@ -166,8 +176,7 @@ Please respond with only the new description text in <new_description> tags, not
             f"the new description in <new_description> tags."
         )
         shorten_text = _call_claude(shorten_prompt, model)
-        match = re.search(r"<new_description>(.*?)</new_description>", shorten_text, re.DOTALL)
-        shortened = match.group(1).strip().strip('"') if match else shorten_text.strip().strip('"')
+        shortened = _parse_description(shorten_text)
 
         transcript["rewrite_prompt"] = shorten_prompt
         transcript["rewrite_response"] = shorten_text
@@ -190,7 +199,7 @@ def main():
     parser.add_argument("--eval-results", required=True, help="Path to eval results JSON (from run_eval.py)")
     parser.add_argument("--skill-path", required=True, help="Path to skill directory")
     parser.add_argument("--history", default=None, help="Path to history JSON (previous attempts)")
-    parser.add_argument("--model", required=True, help="Claude model ID or sonnet/opus/haiku alias")
+    parser.add_argument("--model", required=True, help="Claude model ID or fable/opus/sonnet/haiku alias")
     parser.add_argument("--verbose", action="store_true", help="Print thinking to stderr")
     args = parser.parse_args()
     validate_claude_model(args.model)

@@ -10,7 +10,7 @@ python3 -B -m scripts.run_eval --eval-set /path/to/queries.json --skill-path /pa
 python3 -B -m scripts.run_loop --eval-set /path/to/queries.json --skill-path /path/to/skill --model sonnet --max-iterations 2 --report none
 ```
 
-`--model` accepts a `claude-*` ID or the `sonnet`, `opus`, or `haiku` alias.
+`--model` accepts a `claude-*` ID or the `fable`, `opus`, `sonnet`, or `haiku` alias.
 Provider IDs such as `openai/gpt-6-astra` are rejected before execution.
 `run_eval` can omit the model to use Claude CLI configuration. `run_loop` requires
 one model for both evaluation and description improvement. Use an explicit

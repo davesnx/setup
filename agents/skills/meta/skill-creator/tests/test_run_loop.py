@@ -94,6 +94,23 @@ class RunLoopTests(unittest.TestCase):
         self.assertNotIn("100-200", prompt)
         self.assertNotIn("competes", prompt)
 
+    def test_reply_without_description_tag_is_an_error(self):
+        results = {"results": [], "summary": {"passed": 0, "total": 0}}
+        for reply in ("I can't help with that.", "", "<new_description> </new_description>"):
+            with patch("scripts.improve_description._call_claude", return_value=reply):
+                with self.assertRaisesRegex(RuntimeError, "no <new_description>"):
+                    improve_description("sample", "Body", "Old", results, [], "sonnet")
+
+    def test_fable_alias_is_accepted(self):
+        with patch("scripts.improve_description.subprocess.run") as command:
+            command.return_value.returncode = 0
+            command.return_value.stdout = "<new_description>Ok.</new_description>"
+            _call_claude("test", "fable")
+        argv = command.call_args.args[0]
+        self.assertEqual(argv[argv.index("--model") + 1], "fable")
+        self.assertEqual(argv[argv.index("--tools") + 1], "")
+        self.assertIn("--safe-mode", argv)
+
 
 if __name__ == "__main__":
     unittest.main()

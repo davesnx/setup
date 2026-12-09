@@ -128,6 +128,7 @@ def run_single_query(
                 if event.get("permission_denials"):
                     raise RuntimeError("Claude tool permission denied")
                 completed = True
+                print(json.dumps({"usage": event.get("usage"), "cost_usd": event.get("total_cost_usd")}), file=sys.stderr)
         if not completed:
             raise RuntimeError("Claude transcript has no successful completion")
         if not isolated:
