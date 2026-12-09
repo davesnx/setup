@@ -1,7 +1,7 @@
 ---
 name: architect
 model: claude-fable-5-2
-description: "Design production modules, interfaces, seams, types, signatures, and dependency structure before implementation. Use ONLY when the requested result is a production code shape or integration contract, such as 'architect this' or 'design this module'. Do not use for throwaway HTML experiments that test state, transition, policy, scheduling, or algorithm behavior."
+description: "Design production modules, interfaces, seams, types, signatures, and dependency structure before implementation. Use ONLY when the requested result is a production code shape or integration contract, such as 'architect this' or 'design this module'. For throwaway experiments, use spike."
 ---
 
 # Architect
@@ -15,10 +15,10 @@ workflow.
 ## Boundary
 
 - Architect owns production module and interface design that code will implement.
-- Logic Prototype owns disposable, drivable HTML used to learn whether logic
-  works. Route by the requested deliverable, not by the subject. A production
-  state-machine interface belongs here; an interactive state-machine experiment
-  does not.
+- spike owns throwaway artifacts that answer whether an approach works.
+  Route by the requested deliverable, not by the subject. A production
+  state-machine interface belongs here; a state-machine experiment belongs to
+  spike.
 - Architect owns the types and signatures of a new production module.
   code-standards owns the coding rules for types in existing code.
   domain-modeling owns the glossary, invariants, and ADRs.
