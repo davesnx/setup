@@ -260,7 +260,7 @@ def main():
     parser.add_argument("--runs-per-query", type=int, default=3, help="Number of runs per query")
     parser.add_argument("--trigger-threshold", type=float, default=0.5, help="Trigger rate threshold")
     parser.add_argument("--holdout", type=float, default=0.4, help="Fraction used for selection validation, not final testing (0 to disable)")
-    parser.add_argument("--model", required=True, help="Claude model ID or sonnet/opus/haiku alias for both evaluation and improvement")
+    parser.add_argument("--model", required=True, help="Claude model ID or fable/opus/sonnet/haiku alias for both evaluation and improvement")
     parser.add_argument("--verbose", action="store_true", help="Print progress to stderr")
     parser.add_argument("--report", default="auto", help="Generate HTML report at this path (default: 'auto' for temp file, 'none' to disable)")
     parser.add_argument("--results-dir", default=None, help="Save all outputs (results.json, report.html, log.txt) to a timestamped subdirectory here")
