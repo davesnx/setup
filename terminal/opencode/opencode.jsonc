@@ -17,6 +17,7 @@
   "watcher": {
     "ignore": [".opencode/**"],
   },
+  "plugins": ["@tarquinen/opencode-dcp@3.2.2"],
   "plugin": [
     "opencode-goal-plugin@0.9.0",
     "cursor-oauth-opencode@0.22.1",
