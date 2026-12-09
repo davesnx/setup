@@ -26,6 +26,7 @@ Terms this repository uses, as the code and docs use them. Use these words. When
 - **published skill**: A skill this repository publishes upstream, listed in `agents/skills/VENDOR` and synced by `skill-vendor`. `terminal/bin/skill-vendor`.
 - **brief**: The agreed result of a `grilling` session, `<slug>_BRIEF.md` in `.workplace/plans/`. `to-spec` reads it. `agents/skills/plan/grilling/SKILL.md`.
 - **local ticket**: A ticket file `.workplace/tasks/<NN>-<ticket-slug>.md`, written by `to-tickets` when no issue tracker applies. `agents/skills/plan/to-tickets/SKILL.md`.
+- **migration plan**: `.workplace/plans/migration-plan-<slug>.md`, written by `plan-migration` and run by `migrate`. It splits a migration from A to B into chunks, one kind of work in one module or page each, after a Chunk 0 that sets up the safety net. `agents/skills/plan/plan-migration/SKILL.md`.
 - **issue tracker rule**: The order that picks where tickets live: the tracker the repository names, Linear for Ahrefs work, GitHub issues, then local tickets. `agents/AGENTS.md` (Planning).
 - **progressive disclosure**: `SKILL.md` holds the workflow; detail sits in reference files that a "read X when Y" line points to. `agents/skills/meta/writing-for-agents/SKILL.md`.
 - **global agent rules**: `agents/AGENTS.md`, linked to each harness's user-level rules file. Not this repository's `AGENTS.md`, which guides work on the repository. `AGENTS.md` (tree).
