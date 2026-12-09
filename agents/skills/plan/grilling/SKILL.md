@@ -12,6 +12,12 @@ Interview the user relentlessly until you reach a shared understanding. Map this
 - **With docs**: When the user asks to "grill with docs", also load `domain-modeling`. Maintain its glossary during the interview and offer an ADR when its decision-record rule applies. The interview workflow still controls question order and completion.
 - **Ideate**: For a raw idea, or "ideate", "refine this idea", "explore options for an idea", read [references/ideate.md](references/ideate.md). It diverges into variants first, then runs the standard interview on the pick.
 
+Size the work before round 1. **Small** work is well bounded, with one or two decisions: run the interview, restate the result in chat, and stop there. Write a brief for small work only when the user asks for one or a later reader needs a decision on record. When the size is unclear, treat the work as full size.
+
+Before round 1, read `CONTEXT.md` when it exists and search the code for the topic. When the user's term or claim about the system conflicts with either, put the conflict on the frontier before you build on their wording.
+
+A decision the conversation already holds is **settled** only when the user chose it with a tradeoff or an alternative in view. A settled decision stays off the frontier. An assertion nobody examined gets one challenge in the first round; whatever the user answers is then settled.
+
 Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled — the questions you can ask _now_ without guessing at answers you haven't heard yet. Ask the whole frontier in one round: number each question and give your recommended answer. Then wait for the user's answers before the next round.
 
 Each question should be formatted like so:
@@ -34,6 +40,8 @@ The session is done when the frontier is empty: every branch of the design tree 
 
 ## Close
 
+Before the restatement, check that `to-spec` could write the spec from it without inventing product behavior, a scope limit, or the success measure. Each gap is one more frontier question.
+
 Restate the result in a few lines: outcome, user, success measure, constraint, and an "Out of scope" line. Ask for an explicit yes. "Whatever you think" and "sounds good" are not a yes: re-ask with two concrete options. Fold corrections in and restate until the yes.
 
-After the yes, write `.workplace/plans/<slug>_BRIEF.md` with the restatement and the decisions, and name `to-spec` as the next skill.
+After the yes, for full-size work, write `.workplace/plans/<slug>_BRIEF.md` with the restatement and the decisions, and name `to-spec` as the next skill.
