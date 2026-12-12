@@ -121,7 +121,6 @@
     ],
     "defaultMode": "auto"
   },
-  "model": "opus",
   "hooks": {
     "UserPromptSubmit": [
       {
@@ -225,19 +224,11 @@
     "credentials": {
       "files": [
         {
-          "path": "~/.ssh",
-          "mode": "deny"
-        },
-        {
           "path": "~/.config/gh",
           "mode": "deny"
         },
         {
           "path": "~/.npmrc",
-          "mode": "deny"
-        },
-        {
-          "path": "~/.aws/credentials",
           "mode": "deny"
         }
       ]
