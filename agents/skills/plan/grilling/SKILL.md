@@ -1,7 +1,7 @@
 ---
 name: grilling
 model: claude-fable-5-2
-description: Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, says "grill me" or "grill with docs", or uses another grill trigger phrase. Also for "ideate", "refine this idea", or "explore options for an idea".
+description: Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, says "grill me" or "grill with docs", or uses another grill trigger phrase. Also for "ideate", "refine this idea", "explore options for an idea", "walk me through the decisions", "what do you need me to decide", "let's design X", "explore this design", or "find the limits of this design". Not for decision tickets on a tracker; use wayfinder. Not for one question answered by several agents; use council.
 ---
 
 Interview the user relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.
@@ -11,6 +11,8 @@ Interview the user relentlessly until you reach a shared understanding. Map this
 - **Standard**: Use the interview workflow below.
 - **With docs**: When the user asks to "grill with docs", also load `domain-modeling`. Maintain its glossary during the interview and offer an ADR when its decision-record rule applies. The interview workflow still controls question order and completion.
 - **Ideate**: For a raw idea, or "ideate", "refine this idea", "explore options for an idea", read [references/ideate.md](references/ideate.md). It diverges into variants first, then runs the standard interview on the pick.
+- **Decide**: For known open decisions, "walk me through the decisions", or "what do you need me to decide", read [references/decide.md](references/decide.md). One decision per message instead of rounds.
+- **Design walk**: For "let's design X", "explore this design", or "find the limits of this design", read [references/design-walk.md](references/design-walk.md). A user-led conversation tested with spikes, not an interview.
 
 Size the work before round 1. **Small** work is well bounded, with one or two decisions: run the interview, restate the result in chat, and stop there. Write a brief for small work only when the user asks for one or a later reader needs a decision on record. When the size is unclear, treat the work as full size.
 
@@ -40,8 +42,8 @@ The session is done when the frontier is empty: every branch of the design tree 
 
 ## Close
 
-Before the restatement, check that `to-spec` could write the spec from it without inventing product behavior, a scope limit, or the success measure. Each gap is one more frontier question.
+Before the restatement, check that a spec or tickets could be written from it without inventing product behavior, a scope limit, or the success measure. Each gap is one more frontier question.
 
 Restate the result in a few lines: outcome, user, success measure, constraint, and an "Out of scope" line. Ask for an explicit yes. "Whatever you think" and "sounds good" are not a yes: re-ask with two concrete options. Fold corrections in and restate until the yes.
 
-After the yes, for full-size work, write `.workplace/plans/<slug>_BRIEF.md` with the restatement and the decisions, and name `to-spec` as the next skill.
+After the yes, for full-size work, write `.workplace/plans/<slug>_BRIEF.md` with the restatement and the decisions, and name `to-tickets` as the next skill.

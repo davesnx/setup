@@ -1,9 +1,6 @@
----
-name: decide
-description: Walk the user through known open decisions, one per message. Use for "walk me through the decisions" or "what do you need me to decide". To discover decisions in a plan, use grilling; to explore a design, use design-walk.
----
-
 # Decide
+
+For decisions that are already known. Walk the user through them, one per message.
 
 List the open decisions. Settle those that facts or earlier answers resolve.
 Order the rest: blockers first, then simplest to biggest.

@@ -29,7 +29,7 @@ into global agent configuration.
 
 ```sh
 uv run --project terminal/bin/skill-evals python terminal/bin/skill-evals/pilot.py plan \
-  --case review-clean --repeats 1
+  --case simplify-behavior --repeats 1
 ```
 
 This writes native Coder Eval task and experiment YAML to a new `.runs/`
@@ -43,7 +43,7 @@ Start with one case:
 
 ```sh
 uv run --project terminal/bin/skill-evals python terminal/bin/skill-evals/pilot.py run \
-  --case review-clean --repeats 1 --timeout 120
+  --case simplify-behavior --repeats 1 --timeout 120
 ```
 
 The default model is `openai/gpt-6-astra`. Select another installed provider/model

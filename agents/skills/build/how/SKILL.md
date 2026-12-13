@@ -1,7 +1,7 @@
 ---
 name: how
 model: claude-sonnet-5-5
-description: Explain or research how something works, in this codebase or outside it, by exploring code or primary sources and producing a clear, sourced explanation. Use for "how does X work", "research X", "trace X", or "where is X used" — X can be local code or an external topic, such as a library, API, other repo, or knowledge base. Optionally critique the architecture for issues. Not for auditing a whole codebase or writing plans; use improve-codebase-architecture. For a saved research note from papers or other primary sources, use research.
+description: Explain or research how something works, in this codebase or outside it, by exploring code or primary sources and producing a clear, sourced explanation. Use for "how does X work", "research X", "trace X", or "where is X used" — X can be local code or an external topic, such as a library, API, other repo, or knowledge base. Optionally critique the architecture for issues. Not for auditing a whole codebase or writing plans; use improve-codebase-architecture. Also for "research X and save a note", papers and literature, or research delegated to a background agent.
 ---
 
 # How
@@ -39,6 +39,24 @@ another repo, or a knowledge base.
    each line it keeps.
 4. Stop when the claims the question needs are covered, or name what you could
    not verify.
+
+## Save a research note
+
+When the user wants the findings saved, or the reading delegated, start a
+background agent with a fresh context and give it these rules:
+
+1. Treat a blog post, survey, or summary as a pointer to the source it cites,
+   then read that source.
+2. Read papers in full, not their abstracts. Extract PDF text with a PDF tool
+   when the reader cannot open it. Cite the page or section behind each claim.
+3. For each paper, record the authors, year, venue, and whether it is
+   peer-reviewed or a preprint. Separate what the authors measured from what
+   they speculate. Note later work that retracts, corrects, or contests it.
+4. Cross-check each contested claim against independent sources, and say
+   where the evidence is weak.
+5. Write one Markdown file, linking each claim's source (DOI or arXiv ID for
+   papers). Save it where the repository keeps such notes; under
+   `/home/me/workplace`, that is `.workplace/docs/`. Otherwise say where.
 
 ## Explain
 

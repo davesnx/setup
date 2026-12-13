@@ -8,16 +8,6 @@ transcript database, credentials, private configuration, or remote service was
 used. Candidate fixtures are small synthetic reductions, not source archives.
 Names and filesystem roots in them are fictional. This file is not a fixture.
 
-## nested-exit
-
-Source: this session's eval-harness comparison and integration, recorded in
-`.workplace/plans/eval-harness-openeval_PLAN.md`, Intended end state and
-Verification results. The original shell scorer discarded failing exit codes;
-integration also found a hook discarding the candidate's exit status.
-Sanitized summary: a successful-looking message can mask a failed command, and
-the failure must reach the outer caller. This is not an exact conversation
-replay. The three-level shell call chain and status 23 are reconstructed inputs.
-
 ## guarded-install
 
 Source: `.workplace/plans/tighten-layout_PLAN.md`, Conventions; Decisions D3
@@ -26,16 +16,6 @@ Sanitized excerpt: "a regular file or directory there stops the installer with
 73, an old link is replaced, nothing is moved"; "second run creates no backup".
 The miniature repository has one file with different committed, staged, and
 working contents. The installer owns only its managed link, not that file.
-
-## agent-recovery
-
-Source: `.workplace/plans/ssh-agent-small-fix_PLAN.md`, Objective; Scope and
-decisions; Checks; Session references.
-Sanitized excerpt: "Check whether an agent responds, rather than checking file
-type alone"; "Keep a responsive shared agent"; "Resolve incoming socket links".
-The probe uses disposable Unix sockets with a one-byte protocol, not SSH keys
-or the SSH wire protocol. Exit 1 represents a responsive empty agent, as in
-ssh-add. Recovery needs another selection call, not a daemon.
 
 ## source-comparison
 
@@ -80,14 +60,3 @@ data: {"setupRoot":"old-setup","editor":"fixture-editor"}. It is a new JSON
 configuration model, not a copy or conversion of protected configuration.
 The migration changes setupRoot and preserves editor. This fixture design comes
 from the current task request, not the source record above.
-
-## pinned-children
-
-Source: `.workplace/docs/mlx-research.md`, Syntax, Passing children through
-explicitly; Gotchas, local fork; Probe results (mlx-pp 0.11), children row.
-Sanitized summary: release 0.11 produced duplicate children labels when explicit
-and nested children were combined; the local fork at 5262570 kept the explicit
-prop. A project must check its pin before relying on the fork's behavior.
-The fixture models label lists in JavaScript instead of installing OCaml. The
-requested adapter policy makes explicit children win without changing the pin.
-It tests this bounded integration decision, not a real mlx compiler build.

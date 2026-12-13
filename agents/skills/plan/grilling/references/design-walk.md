@@ -1,9 +1,6 @@
----
-name: design-walk
-description: Discuss a design with the user and test the discussion with small spikes, until the design is solid and coherent. Use for "let's design X", "explore this design", "find the limits of this design". Not for production implementation; not for decision tickets (use wayfinder); not for one question answered by several agents (use council).
----
-
 # Design walk
+
+For a design to explore in conversation and test with spikes, until it holds together.
 
 A conversation about a design. The user leads. When a point can be shown
 faster than argued, build a spike with the spike skill, and continue

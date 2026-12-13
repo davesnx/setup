@@ -59,7 +59,7 @@ OpenCode must be on `PATH`. If it is installed at `~/.opencode/bin/opencode` but
 that directory is missing from `PATH`, use a command-local path:
 
 ```sh
-PATH="$HOME/.opencode/bin:$PATH" terminal/bin/eval-harness/eval-harness workflow --case=nested-exit --dry-run
+PATH="$HOME/.opencode/bin:$PATH" terminal/bin/eval-harness/eval-harness workflow --case=guarded-install --dry-run
 ```
 
 To run that one case after checking provider access, replace `--dry-run` with
@@ -121,14 +121,14 @@ start with original fixtures. Neither mode changes the original attempt's files.
 
 ### Reconstructed work tasks
 
-The separate workflow corpus contains six development tasks and two held-out
-tasks reconstructed from recorded work. Five tasks have follow-up turns. The
+The separate workflow corpus contains four development tasks and one held-out
+task reconstructed from recorded work. Three tasks have follow-up turns. The
 original `run --skill=...` command still selects only that skill's regression
 cases. Workflow scores are labeled separately in reports and history.
 
 ```sh
 eval-harness workflow --dry-run
-eval-harness workflow --case=nested-exit --max-seconds=180
+eval-harness workflow --case=guarded-install --max-seconds=180
 eval-harness workflow --split=development --repetitions=2
 ```
 
@@ -272,9 +272,7 @@ npm --prefix terminal/bin/eval-harness test
 npm --prefix terminal/bin/eval-harness run test:upstream
 ```
 
-On macOS, prefix both commands with `TMPDIR=/tmp`. The `agent-recovery` task
-creates Unix sockets, and the default temporary directory exceeds the 104-byte
-limit on their paths.
+On macOS, prefix both commands with `TMPDIR=/tmp`.
 
 These tests use temporary files and model stubs. They do not make live model
 requests. The upstream command runs every

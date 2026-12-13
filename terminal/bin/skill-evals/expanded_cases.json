@@ -4,6 +4,5 @@
   {"skill":"tdd","case":"supplied-interface-no-reapproval","manual_review":false,"kind":"decision","support":[]},
   {"skill":"draft-blog-post","case":"selected-angle-is-not-evidence","manual_review":true,"kind":"writing","support":[]},
   {"skill":"write-blog-post","case":"source-resolved-gaps","manual_review":true,"kind":"writing","support":["unslop"]},
-  {"skill":"critique-blog-post","case":"direct-complete-review","manual_review":true,"kind":"writing","support":[]},
-  {"skill":"to-spec","case":"draft-no-interview","manual_review":true,"kind":"decision","support":[]}
+  {"skill":"critique-blog-post","case":"direct-complete-review","manual_review":true,"kind":"writing","support":[]}
 ]

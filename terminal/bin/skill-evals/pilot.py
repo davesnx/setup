@@ -34,15 +34,13 @@ def shared_skill(name):
 
 
 CATALOG = {
-    "codereview": shared_skill("codereview"),
     "simplify": ROOT / "terminal/opencode/skills/simplify",
     "code-standards": shared_skill("code-standards"),
     "unslop": shared_skill("unslop"),
 }
-TARGETS = {"codereview", "simplify"}
+TARGETS = {"simplify"}
 EXCLUDED = {"evals", ".git", "node_modules", "__pycache__"}
 FIXTURES = {
-    "codereview": ["sql-injection.diff", "trivial-rename.diff"],
     "simplify": ["sloppy.mjs", "bloated.mjs"],
 }
 

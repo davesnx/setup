@@ -19,7 +19,7 @@ Call the Skill tool with "tdd" where possible, at pre-agreed seams.
 
 Run typechecking regularly, single test files regularly, and the full test suite once at the end.
 
-For a bug fix or a measurable claim, call the Skill tool with "verify-this".
+For a bug fix or a measurable claim, run the same check before and after the change and keep both results for the report.
 
 ## Stop and report
 

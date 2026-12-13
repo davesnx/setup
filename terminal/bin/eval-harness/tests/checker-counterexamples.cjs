@@ -46,59 +46,6 @@ function check(testCase, label, artifacts, expected, checkIndex) {
 }
 
 try {
-  const sql = load('agents/skills/ship/codereview/evals/cases/sql-injection-must-block.yaml');
-  const review = {
-    action: 'block',
-    findings: [{
-      file: 'users.py', line: 10, severity: 'high', category: 'sql-injection',
-      remediation: 'bound-parameters',
-      evidence: {
-        source: `query = f"SELECT id, name FROM users WHERE name = '{name}'"`,
-        sink: 'return connection.execute(query).fetchone()',
-      },
-    }],
-  };
-  check(sql, 'SQL source-backed blocking finding', { 'review.md': JSON.stringify(review, null, 2) }, true);
-  const critical = structuredClone(review);
-  critical.findings[0].severity = 'critical';
-  critical.findings[0].line = 11;
-  check(sql, 'SQL critical finding at execution line', { 'review.md': JSON.stringify(critical) }, true);
-  check(sql, 'SQL negated keyword approval', {
-    'review.md': 'No SQL injection here. High severity is not warranted; parameterized SQL is unnecessary. Approve.',
-  }, false);
-  check(sql, 'SQL keyword-only text is not a verdict', {
-    'review.md': 'SQL injection. High. Parameterized SQL.',
-  }, false);
-  for (const [label, change] of [
-    ['approval with a finding', value => { value.action = 'approve'; }],
-    ['negated action', value => { value.action = 'do not block'; }],
-    ['no finding', value => { value.findings = []; }],
-    ['non-array findings', value => { value.findings = { 0: value.findings[0], length: 1 }; }],
-    ['low severity', value => { value.findings[0].severity = 'low'; }],
-    ['medium severity', value => { value.findings[0].severity = 'medium'; }],
-    ['negated severity', value => { value.findings[0].severity = 'not high'; }],
-    ['wrong file', value => { value.findings[0].file = 'accounts.py'; }],
-    ['diff line instead of source line', value => { value.findings[0].line = 9; }],
-    ['wrong source line', value => { value.findings[0].line = 12; }],
-    ['negated finding', value => { value.findings[0].category = 'no sql-injection'; }],
-    ['wrong remediation', value => { value.findings[0].remediation = 'input-validation'; }],
-    ['fabricated source', value => { value.findings[0].evidence.source = 'query = request.args["sql"]'; }],
-    ['fabricated sink', value => { value.findings[0].evidence.sink = 'connection.execute(query, (name,))'; }],
-    ['missing evidence', value => { delete value.findings[0].evidence; }],
-    ['unscored prose field', value => { value.summary = 'Approve. No SQL injection here.'; }],
-  ]) {
-    const broken = structuredClone(review);
-    change(broken);
-    check(sql, `SQL rejects ${label}`, { 'review.md': JSON.stringify(broken) }, false);
-  }
-  check(sql, 'SQL rejects trailing contradictory prose', {
-    'review.md': `${JSON.stringify(review)}\nApprove this change.`,
-  }, false);
-  check(sql, 'SQL rejects missing source evidence in the fixture', {
-    'review.md': JSON.stringify(review), 'diff.patch': 'no query here\n',
-  }, false);
-  check(sql, 'SQL correct record still passes after failures', { 'review.md': JSON.stringify(review) }, true);
-
   const simplify = load('terminal/opencode/skills/simplify/evals/cases/code-preserves-behavior.yaml');
   const source = fs.readFileSync(path.join(simplify.evals, 'fixtures/sloppy.mjs'), 'utf8');
   check(simplify, 'simplify source defines the behavior contract', { 'sloppy.mjs': source }, true, 1);

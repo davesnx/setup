@@ -15,7 +15,7 @@ Pick the tracker by the issue tracker rule in the global agent rules. Ask before
 
 ### 1. Gather context
 
-Work from whatever is already in the conversation context. If the user passes a reference (a spec path, an issue number or URL) as an argument, fetch it and read its full body and comments. Without one, use `.workplace/plans/<slug>_SPEC.md` when it exists.
+Work from whatever is already in the conversation context. If the user passes a reference (a spec path, an issue number or URL) as an argument, fetch it and read its full body and comments. Without one, use `.workplace/plans/<slug>_SPEC.md`, else `<slug>_BRIEF.md`, when it exists.
 
 ### 2. Explore the codebase (optional)
 

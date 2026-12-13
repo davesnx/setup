@@ -7,10 +7,10 @@ const root = __dirname;
 const manifest = json('index.json', root);
 assert.deepEqual(Object.keys(manifest).sort(), ['schema_version', 'tasks']);
 assert.equal(manifest.schema_version, 1);
-assert.equal(manifest.tasks.length, 8);
-assert.equal(manifest.tasks.filter(task => task.split === 'development').length, 6);
-assert.equal(manifest.tasks.filter(task => task.split === 'heldout').length, 2);
-assert.equal(new Set(manifest.tasks.map(task => task.id)).size, 8);
+assert.equal(manifest.tasks.length, 5);
+assert.equal(manifest.tasks.filter(task => task.split === 'development').length, 4);
+assert.equal(manifest.tasks.filter(task => task.split === 'heldout').length, 1);
+assert.equal(new Set(manifest.tasks.map(task => task.id)).size, 5);
 assert.deepEqual(fs.readdirSync(path.join(root, 'tasks')).sort(), manifest.tasks.map(task => task.id).sort());
 
 function relative(name) {
@@ -210,6 +210,6 @@ try {
     console.log(`PASS ${task.id} (${task.split}): reference, ${mutations.length - 1} negative outputs`);
   }
   assert(twoTurnTasks >= 3);
-  console.log(`PASS corpus: 8 tasks, 6 development, 2 heldout, ${twoTurnTasks} multi-turn; ${checksRun} actual case checks, ${negatives} rejected outputs`);
+  console.log(`PASS corpus: 5 tasks, 4 development, 1 heldout, ${twoTurnTasks} multi-turn; ${checksRun} actual case checks, ${negatives} rejected outputs`);
   console.log('No model runs. Heldout results are checker integrity tests, not model scores.');
 } finally { fs.rmSync(temp, { recursive: true, force: true }); }

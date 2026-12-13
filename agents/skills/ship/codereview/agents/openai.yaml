@@ -1,3 +1,0 @@
-interface:
-  display_name: "Code Review"
-  short_description: "Review correctness, quality, intent, and blast radius"

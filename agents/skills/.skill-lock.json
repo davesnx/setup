@@ -1,16 +1,6 @@
 {
   "version": 3,
   "skills": {
-    "to-spec": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/engineering/to-spec/SKILL.md",
-      "skillFolderHash": "dc32a36159f99c854cb470f371106cd38513a15f",
-      "pluginName": "mattpocock-skills",
-      "installedAt": "2026-08-06T13:17:20.593Z",
-      "updatedAt": "2026-08-06T13:17:20.593Z"
-    },
     "to-tickets": {
       "source": "mattpocock/skills",
       "sourceType": "github",
@@ -69,24 +59,6 @@
       "skillFolderHash": "e63f538e4fe05f9b101f3ad11559a79d43073d06",
       "installedAt": "2026-09-04T08:58:34.385Z",
       "updatedAt": "2026-09-04T08:58:34.385Z"
-    },
-    "plannotator-compound": {
-      "source": "backnotprop/plannotator",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/backnotprop/plannotator.git",
-      "skillPath": "apps/skills/extra/plannotator-compound/SKILL.md",
-      "skillFolderHash": "e7cb3bf5836705facedb2f94c6648f269d3f0748",
-      "installedAt": "2026-09-04T08:58:34.386Z",
-      "updatedAt": "2026-09-04T08:58:34.386Z"
-    },
-    "plannotator-setup-goal": {
-      "source": "backnotprop/plannotator",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/backnotprop/plannotator.git",
-      "skillPath": "apps/skills/extra/plannotator-setup-goal/SKILL.md",
-      "skillFolderHash": "29d5d60c2b8a88c1786d7bbdbbfa37e44b64f6a5",
-      "installedAt": "2026-09-04T08:58:34.386Z",
-      "updatedAt": "2026-09-04T08:58:34.386Z"
     },
     "visual-explainer": {
       "source": "nicobailon/visual-explainer",

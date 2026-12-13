@@ -1,6 +1,6 @@
 ---
 name: spike
-description: Build a throwaway spike that answers one question about how something should look, behave, or perform, then report what it showed. Use for "spike X", "prototype X", "try whether X works", or when design-walk or a wayfinder Prototype ticket needs one. Not for production code; use implement or tdd.
+description: Build a throwaway spike that answers one question about how something should look, behave, or perform, then report what it showed. Use for "spike X", "prototype X", "try whether X works", or when a grilling design walk or a wayfinder Prototype ticket needs one. Not for production code; use implement or tdd.
 ---
 
 # Spike
@@ -22,7 +22,7 @@ A spike is a throwaway artifact that answers one question with evidence.
 4. **Run it.** Report what ran, the command, and what it showed, not what it
    should show. A spike that did not run has answered nothing.
 5. **Record and stop.** Give the answer to the question, the evidence, and the
-   spike's path. The caller records it: design-walk under the decision it
+   spike's path. The caller records it: a design walk under the decision it
    supports, wayfinder in the ticket's resolution. Leave the code where it is.
 
 When the spike grows into the real implementation, say so, so the user can

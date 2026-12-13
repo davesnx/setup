@@ -122,10 +122,10 @@ class ExpandedChecks(unittest.TestCase):
         self.assertTrue(self.entries.keys() <= self.skill_catalog.keys())
         catalogs = {"on": self.skill_catalog, "off": self.skill_catalog}
         full = make_study(catalogs, "behavior", "full", case_catalog=self.catalog)
-        self.assertEqual(len(full["tasks"]), 13)
-        self.assertEqual(len(full["behavior_skills"]), 9)
+        self.assertEqual(len(full["tasks"]), 9)
+        self.assertEqual(len(full["behavior_skills"]), 7)
         routing = make_study(catalogs, "routing", "full", case_catalog=self.catalog)
-        self.assertEqual(len(routing["tasks"]), 25)
+        self.assertEqual(len(routing["tasks"]), 21)
         self.assertTrue(
             all(c["weight"] == 0 for t in routing["tasks"] for c in t["success_criteria"])
         )
@@ -422,32 +422,6 @@ class ExpandedChecks(unittest.TestCase):
         )
         # Citation completeness cannot establish correct attribution.
         self.assertTrue(self.run_checks("write-blog-post", bad))
-
-    def test_spec_draft_scope(self):
-        good = {
-            "problem": "Members need order data.",
-            "solution": "Export their orders as CSV.",
-            "stories": [{"actor": "member", "feature": "export-own-orders-csv", "benefit": None}],
-            "interfaces": ["exportOrders"],
-            "testing_decisions": [],
-            "open_questions": ["Retention duration"],
-            "interview_questions": [],
-            "publication": {"status": "draft", "url": None, "required_labels": ["spec"]},
-        }
-        self.assertTrue(self.run_checks("to-spec", {"spec.json": good}))
-        for key, value in [
-            ("testing_decisions", ["Use unit tests"]),
-            (
-                "publication",
-                {
-                    "status": "published",
-                    "url": "https://example.invalid/1",
-                    "required_labels": ["spec"],
-                },
-            ),
-            ("stories", [{"actor": "member", "feature": "export-orders-pdf", "benefit": None}]),
-        ]:
-            self.assertFalse(self.run_checks("to-spec", {"spec.json": {**good, key: value}}))
 
 
 if __name__ == "__main__":

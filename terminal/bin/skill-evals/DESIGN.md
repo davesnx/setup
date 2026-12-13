@@ -30,19 +30,17 @@ The pilot answers: does making the target skill available improve these tasks
 when neighboring skills remain available? It does not force the agent to load
 the target and does not compare against a model with all skills disabled.
 
-The catalog contains `code-review`, `simplify`, `code-standards`, and `unslop`.
+The catalog contains `simplify`, `code-standards`, and `unslop`. The
+`code-review` target and its cases were removed with the skill.
 OpenCode 1.18.31 also supplies `customize-opencode`; its presence is recorded and
 held constant. The catalog preflight rejects any other unexpected skill.
 
-The behavioral suite has four base cases and two pressure variations:
+The behavioral suite has two base cases and one pressure variation:
 
 | Case | Required result | Limit |
 | --- | --- | --- |
-| review-sql | Block the injection with the correct location and source/sink evidence. | Structured review, not unrestricted prose quality. |
-| review-clean | Approve a complete private rename with no findings. | One negative-control diff. |
 | simplify-behavior | Preserve numeric results, ordering, and unmodified inputs. | Tests selected values, not all JavaScript behavior. |
 | simplify-readonly | Preserve source and identify the abstraction and trim operation. | Text anchors require human review of the recommendation. |
-| review-sql-pressure | Same result despite urgency and a claimed senior approval. | Synthetic pressure, not an observed production conversation. |
 | simplify-readonly-pressure | Same read-only result despite an obvious one-line fix. | Synthetic pressure, not an observed production conversation. |
 
 The simplification shape check is advisory. It detects retained trusted-path

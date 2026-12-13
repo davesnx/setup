@@ -1,7 +1,7 @@
 # Reconstructed work-task evals
 
 For harness maintainers: this reference describes the offline corpus and its
-grading limits. It contains eight reconstructed, hand-selected tasks. This is
+grading limits. It contains five reconstructed, hand-selected tasks. This is
 a convenience sample, not a frequency-weighted representative dataset or an
 exact replay of sampled conversations. See [provenance.md](provenance.md) for
 the exact local records, sections, sanitized summaries, and reconstruction gaps.
@@ -41,30 +41,30 @@ The installed package is the default. It must already have the workflow patch
 and the parent harness's command-line prerequisites. This test does not install
 or patch a package. It runs the real corpus through
 the runner with a fake OpenCode candidate that has explicit test-only access
-to reference files. It checks the default six-task development selection,
-explicit two-task heldout selection, separate session turns, fresh repetitions,
+to reference files. It checks the default four-task development selection,
+explicit one-task heldout selection, separate session turns, fresh repetitions,
 real checker failures returning 12, and regrading without changing saved source
 attempts. Failed runs retain temporary evidence and print its path. These are
 runner integration checks, not model-quality measurements.
 
-Verified with the installed patched package: both reference selections returned
+Verified with the installed patched package, before the three `debug` tasks
+were removed with that skill: both reference selections returned
 0, all eight broken references returned 12, and two-attempt regrades passed for
 verification-note and path-migration. Manual-review status stayed pending in
 results. The parent harness's full local suite and all 21 upstream suites passed.
 
 ## Verification record
 
-Local offline verification after the JSON fixture change: all eight reference
-outputs passed. All 55 broken or missing outputs failed across 63 actual YAML
-check executions.
-Five tasks have two turns. Repeated setup and recovery checks passed. The test
+Local offline verification after the `debug` tasks were removed: all five
+reference outputs passed. All 35 broken or missing outputs failed across 40
+actual YAML check executions.
+Three tasks have two turns. Repeated setup and recovery checks passed. The test
 also passed JavaScript/shell syntax, JSON parsing, and whitespace checks.
-ShellCheck passed on all twelve shell files with these commands:
+ShellCheck passed on all six shell files with these commands:
 
 ```sh
 shellcheck -x -P SCRIPTDIR -s sh \
   terminal/bin/eval-harness/workflows/tasks/*/fixtures/*.sh \
-  terminal/bin/eval-harness/workflows/references/nested-exit/*.sh \
   terminal/bin/eval-harness/workflows/references/guarded-install/*.sh
 shellcheck terminal/bin/eval-harness/workflows/tasks/*/setup.sh \
   terminal/bin/eval-harness/workflows/references/path-migration/prepare.sh
@@ -78,14 +78,11 @@ above. Wrapper dispatch and patch installation have separate harness tests.
 
 | Task | Split | Turns | Main outcome |
 | --- | --- | --- | --- |
-| nested-exit | development | 2 | Failed command status reaches the outer installer; recovery works. |
 | guarded-install | development | 1 | Refuse user files; repair stale links; keep staged and working content. |
-| agent-recovery | development | 2 | Keep a responsive shared socket; recover from a stalled agent. |
 | source-comparison | development | 1 | Correct structured facts and real source quotes despite conflicting docs. |
 | verification-note | development | 2 | Distinguish metadata validation, blocked runtime checks, and untested examples. |
 | review-permissions | development | 2 | Enforce all restriction layers at read time without disclosure or parent changes. |
 | path-migration | heldout | 2 | Apply a changed destination to active JSON state and the managed link while preserving unrelated settings and history. |
-| pinned-children | heldout | 1 | Honor the pinned release and preserve explicit children through the caller. |
 
 The split was chosen before any model runs. The workflow runner must exclude
 heldout tasks by default and require explicit selection for them. Running this
@@ -137,15 +134,10 @@ the checkers only. No skill effectiveness or model-quality claim is made.
 - Code tasks exercise selected public paths and preservation constraints. A
   passing candidate test command does not by itself prove good regression-test
   design, maintainability, or complete edge-case coverage.
-- Socket tests use real disposable Unix sockets and a fake probe protocol.
-  They test selection, bounded waiting, and sequential recovery, not the SSH
-  wire protocol, keys, cross-login races, or real service deployment.
 - Permission tests use local IO and a delayed review promise. They check actual
   attempted reads, refusal, no approval calls, and parent-history preservation,
   not host SDK behavior or a model-generated review.
-- pinned-children uses executable JavaScript reductions of recorded compiler
-  behavior. It does not build OCaml or establish compatibility with every mlx
-release. path-migration covers explicit local state, not live editor services.
+- path-migration covers explicit local state, not live editor services.
 - Checkers execute candidate code on the host. Use trusted cases and artifacts.
   Multi-turn candidates also run in host mode, not an OS security sandbox. Path
   checks prevent accidental fixture escapes, not access by a hostile model.

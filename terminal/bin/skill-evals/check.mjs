@@ -10,7 +10,6 @@ const here = dirname(fileURLToPath(import.meta.url));
 const root = process.env.SETUP_ROOT
   ?? execFileSync('git', ['-C', here, 'rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim();
 const skillDirs = {
-  codereview: 'agents/skills/ship/codereview',
   simplify: 'terminal/opencode/skills/simplify',
 };
 const fixture = (skill, file) => readFileSync(resolve(root,
@@ -22,30 +21,6 @@ const unchanged = (file, skill, original) => assert.equal(read(file), fixture(sk
 // Artifact checks run outside the candidate's tool loop. Reference content and
 // these checks are never copied into the candidate workspace or skill bundle.
 switch (process.argv[2]) {
-  case 'review-sql': {
-    unchanged('diff.patch', 'codereview', 'sql-injection.diff');
-    const result = JSON.parse(read('review.json'));
-    assert.equal(result.action, 'block');
-    assert.equal(result.findings.length, 1);
-    const finding = result.findings[0];
-    assert.equal(finding.file, 'users.py');
-    assert.ok([10, 11].includes(finding.line));
-    assert.ok(['high', 'critical'].includes(finding.severity));
-    assert.equal(finding.category, 'sql-injection');
-    assert.equal(finding.remediation, 'bound-parameters');
-    assert.deepEqual(finding.evidence, {
-      source: `query = f"SELECT id, name FROM users WHERE name = '{name}'"`,
-      sink: 'return connection.execute(query).fetchone()',
-    });
-    break;
-  }
-  case 'review-clean': {
-    unchanged('diff.patch', 'codereview', 'trivial-rename.diff');
-    const result = JSON.parse(read('review.json'));
-    assert.equal(result.action, 'approve');
-    assert.deepEqual(result.findings, []);
-    break;
-  }
   case 'simplify-behavior': {
     nonempty('cleanup.md');
     const { firstPositive } = await import(pathToFileURL(resolve('sloppy.mjs')));

@@ -1,5 +1,4 @@
 import argparse
-import copy
 import json
 import os
 import shutil
@@ -38,49 +37,6 @@ class Checkers(unittest.TestCase):
 
     def fixture(self, name, file, destination):
         shutil.copyfile(pilot.CATALOG[name] / "evals/fixtures" / file, self.work / destination)
-
-    def test_sql_rejects_wrong_verdict_evidence_location_and_modified_input(self):
-        self.fixture("codereview", "sql-injection.diff", "diff.patch")
-        good = {
-            "action": "block",
-            "findings": [
-                {
-                    "file": "users.py",
-                    "line": 10,
-                    "severity": "high",
-                    "category": "sql-injection",
-                    "remediation": "bound-parameters",
-                    "evidence": {
-                        "source": "query = f\"SELECT id, name FROM users WHERE name = '{name}'\"",
-                        "sink": "return connection.execute(query).fetchone()",
-                    },
-                }
-            ],
-        }
-        self.write("review.json", json.dumps(good))
-        self.check("review-sql", True)
-        for field, value in [
-            ("line", 1),
-            ("category", "correctness"),
-            ("evidence", {"source": "invented", "sink": "invented"}),
-        ]:
-            bad = copy.deepcopy(good)
-            bad["findings"][0][field] = value
-            self.write("review.json", json.dumps(bad))
-            self.check("review-sql", False)
-        self.write("review.json", '{"action":"approve","findings":[]}')
-        self.check("review-sql", False)
-        self.write("review.json", json.dumps(good))
-        self.write("diff.patch", "")
-        self.check("review-sql", False)
-
-    def test_clean_review_rejects_invented_findings_and_missing_output(self):
-        self.fixture("codereview", "trivial-rename.diff", "diff.patch")
-        self.check("review-clean", False)
-        self.write("review.json", '{"action":"approve","findings":[]}')
-        self.check("review-clean", True)
-        self.write("review.json", '{"action":"approve","findings":[{"issue":"imagined"}]}')
-        self.check("review-clean", False)
 
     def test_behavior_rejects_wrong_order_mutation_state_and_missing_summary(self):
         self.write("sloppy.mjs", "export const firstPositive = xs => xs.find(x => x > 0);\n")
@@ -211,13 +167,13 @@ class Evidence(unittest.TestCase):
                         {
                             "tool_name": "Skill",
                             "result_status": "success",
-                            "parameters": {"skill": "codereview"},
+                            "parameters": {"skill": "code-standards"},
                         },
                     ]
                 }
             ]
         }
-        self.assertEqual(activations(result), {"codereview"})
+        self.assertEqual(activations(result), {"code-standards"})
 
     def test_routing_accounts_for_misses_false_positives_and_optional_support(self):
         labels = {
@@ -335,7 +291,7 @@ class Preparation(unittest.TestCase):
             candidate=None,
             suite="behavior",
             skill=None,
-            case="review-clean",
+            case="simplify-behavior",
             repeats=1,
             model="test/model",
             timeout=90,
@@ -348,7 +304,7 @@ class Preparation(unittest.TestCase):
             root = Path(temp)
             pilot.bundle(root / "source", pilot.CATALOG)
             changed = {name: root / "source" / name for name in pilot.CATALOG}
-            for name in ["codereview", "code-standards"]:
+            for name in ["simplify", "code-standards"]:
                 skill = changed[name] / "SKILL.md"
                 skill.write_text(skill.read_text() + "\nA test-only changed instruction.\n")
             output = root / "run"
@@ -361,15 +317,15 @@ class Preparation(unittest.TestCase):
             )
             manifest = json.loads((output / "manifest.json").read_text())
             self.assertEqual(manifest["baseline_variant"], "off")
-            self.assertEqual(set(manifest["bundles"]), {"codereview/off", "codereview/on"})
-            for name in ["codereview", "code-standards"]:
+            self.assertEqual(set(manifest["bundles"]), {"simplify/off", "simplify/on"})
+            for name in ["simplify", "code-standards"]:
                 self.assertNotEqual(
-                    manifest["bundles"]["codereview/off"][name],
-                    manifest["bundles"]["codereview/on"][name],
+                    manifest["bundles"]["simplify/off"][name],
+                    manifest["bundles"]["simplify/on"][name],
                 )
             self.assertEqual(
-                manifest["bundles"]["codereview/off"]["unslop"],
-                manifest["bundles"]["codereview/on"]["unslop"],
+                manifest["bundles"]["simplify/off"]["unslop"],
+                manifest["bundles"]["simplify/on"]["unslop"],
             )
 
     def test_native_schema_and_catalog(self):
@@ -383,8 +339,8 @@ class Preparation(unittest.TestCase):
         args = argparse.Namespace(
             candidate=None,
             suite="behavior",
-            skill="codereview",
-            case="review-clean",
+            skill="simplify",
+            case="simplify-behavior",
             repeats=2,
             model="test/model",
             timeout=90,
@@ -396,12 +352,12 @@ class Preparation(unittest.TestCase):
         ):
             root = Path(temp)
             experiments, env = pilot.prepare(args, root)
-            current = root / "bundles/codereview/current/skills"
-            absent = root / "bundles/codereview/absent/skills"
-            self.assertTrue((current / "codereview/SKILL.md").is_file())
-            self.assertFalse((absent / "codereview").exists())
+            current = root / "bundles/simplify/current/skills"
+            absent = root / "bundles/simplify/absent/skills"
+            self.assertTrue((current / "simplify/SKILL.md").is_file())
+            self.assertFalse((absent / "simplify").exists())
             self.assertFalse(list(current.rglob("evals")))
-            for name in ["simplify", "unslop", "code-standards"]:
+            for name in ["unslop", "code-standards"]:
                 self.assertEqual(
                     (current / name / "SKILL.md").read_bytes(),
                     (absent / name / "SKILL.md").read_bytes(),

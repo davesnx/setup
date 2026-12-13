@@ -68,8 +68,8 @@ completed design and agreed scope.
 
 If the human rejects the shape, treat that response as Phase A evidence,
 re-ground, and run Phase B again. For adversarial pressure before handoff, run
-an adversarial review of the synthesized sketch where the harness offers one
-(the codereview skill's Adversarial mode).
+an adversarial review of the synthesized sketch with a reviewer subagent told
+to argue against it.
 
 ## Outputs
 

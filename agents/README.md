@@ -51,13 +51,10 @@ Artifacts live in `.workplace/plans/`. Each stage reads the previous result.
 | Stage | Skill | Work | Result | User-invoked |
 |---|---|---|---|---|
 | Ideate | [`grilling`](skills/plan/grilling/SKILL.md) | Ideate mode: widen the idea, then interview | `<slug>_BRIEF.md` | No |
-| Specify | [`to-spec`](skills/plan/to-spec/SKILL.md) | Turn the brief into a spec | Published spec, or `<slug>_SPEC.md` | Yes |
-| Break down | [`to-tickets`](skills/plan/to-tickets/SKILL.md) | Split the spec into tracer-bullet tickets | Tickets on the tracker, or `.workplace/tasks/<NN>-<ticket-slug>.md` | Yes |
+| Break down | [`to-tickets`](skills/plan/to-tickets/SKILL.md) | Split the brief or spec into tracer-bullet tickets | Tickets on the tracker, or `.workplace/tasks/<NN>-<ticket-slug>.md` | Yes |
 | Build | [`implement`](skills/build/implement/SKILL.md) | App work from a spec or ticket | Changes and a report | Yes |
 | Build | [`tdd`](skills/build/tdd/SKILL.md) | Implement mode: library, compiler, and tool work, test-first | Tested changes | No |
 | Build | [`orchestrate`](skills/build/orchestrate/SKILL.md) | Parallel work across subagents | Merged changes | No |
-| Verify | [`verify-this`](skills/build/verify-this/SKILL.md) | Check a claim with fresh evidence | VERIFIED, NOT VERIFIED, or INCONCLUSIVE | No |
-| Review | [`codereview`](skills/ship/codereview/SKILL.md) | Review a diff, commit, or PR | Verified findings | No |
 | Commit | [`github`](skills/ship/github/SKILL.md) | Validated commit with review | Commit | No |
 | Publish | [`create-pr`](skills/ship/create-pr/SKILL.md) | Check readiness and write the pull request | Draft pull request | No |
 

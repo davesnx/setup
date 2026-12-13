@@ -24,7 +24,7 @@ Terms this repository uses, as the code and docs use them. Use these words. When
 - **blog scaffold**: A working outline of headings and bullet-point notes ("dotted lines") for a post's story, argument, evidence, and conclusion. `agents/skills/writing/draft-blog-post/SKILL.md`. `write-blog-post` expands it into an article; `critique-blog-post` reviews either form.
 - **vendored skill**: A third-party skill copied in, with an `UPSTREAM.md` naming source and revision. Local changes live in git history. `agents/skills/*/*/UPSTREAM.md`.
 - **published skill**: A skill this repository publishes upstream, listed in `agents/skills/VENDOR` and synced by `skill-vendor`. `terminal/bin/skill-vendor`.
-- **brief**: The agreed result of a `grilling` session, `<slug>_BRIEF.md` in `.workplace/plans/`. `to-spec` reads it. `agents/skills/plan/grilling/SKILL.md`.
+- **brief**: The agreed result of a `grilling` session, `<slug>_BRIEF.md` in `.workplace/plans/`. `to-tickets` reads it. `agents/skills/plan/grilling/SKILL.md`.
 - **local ticket**: A ticket file `.workplace/tasks/<NN>-<ticket-slug>.md`, written by `to-tickets` when no issue tracker applies. `agents/skills/plan/to-tickets/SKILL.md`.
 - **migration plan**: `.workplace/plans/migrate-<slug>_PLAN.md`, written by `plan-migration` and run by `migrate`, one chunk per run in a subagent. It splits a migration from A to B into chunks, one kind of work in one module or page each, after a Chunk 0 that sets up the safety net. `agents/skills/plan/plan-migration/SKILL.md`.
 - **issue tracker rule**: The order that picks where tickets live: the tracker the repository names, Linear for Ahrefs work, GitHub issues, then local tickets. `agents/AGENTS.md` (Planning).
