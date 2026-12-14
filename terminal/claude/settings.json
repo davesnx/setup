@@ -307,5 +307,6 @@
       "**Org-specific CLIs**: None configured"
     ]
   },
-  "teammateDefaultModel": "sonnet"
+  "teammateDefaultModel": "sonnet",
+  "switchModelsOnFlag": false
 }
