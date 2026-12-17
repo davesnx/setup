@@ -1,6 +1,6 @@
 ---
 name: playwright-cli
-description: Control or inspect Brave through CDP; automate web interactions and run, debug, or generate Playwright tests.
+description: Control the Mac browser over CDP (Google Chrome from nspawn, Brave elsewhere), automate web interactions, or run, debug, or generate Playwright tests.
 allowed-tools: Bash(playwright-cli:*) Bash(npx:*) Bash(npm:*) Bash(node:*)
 ---
 
@@ -29,38 +29,38 @@ allowed-tools: Bash(playwright-cli:*) Bash(npx:*) Bash(npm:*) Bash(node:*)
 
 ## Common Browser Task
 
-Use this path without loading references for routine navigation or inspection.
 Identify the requested outcome, page, and permitted changes. In Claude Code,
 if playwright-cli fails with `EPERM` or `EROFS` under its cache directory
 (`~/Library/Caches/ms-playwright` or `~/.cache/ms-playwright`), rerun that
 command with `dangerouslyDisableSandbox`.
 
-List sessions, then replace `task` below with an unused name. For the user's
-Brave on the Mac, attach through CDP (forwarded from the Mac on nspawn):
+- **On nspawn**, follow [Google Chrome from nspawn](references/session-management.md#google-chrome-from-nspawn)
+  before any browser access, including `chrome-devtools`. Use only the confirmed
+  temporary Chrome profile on the Mac over forwarded CDP.
+- **Elsewhere**, attach to Brave on the Mac by default. For `ECONNREFUSED`,
+  follow [Brave recovery](references/session-management.md#brave-on-the-mac).
+  Use `playwright-cli -s=task open --browser=chromium` only for tasks
+  requiring a separate browser. Never silently substitute it for Brave.
+
+Run `playwright-cli list` and replace `task` with an unused name. To attach:
 
 ```bash
-playwright-cli list
 CDP_URL=$(node "${DOTFILES_PATH:?}/agents/mcp.ts" browser-url) &&
-  playwright-cli -s=task attach --cdp="$CDP_URL"
-playwright-cli -s=task tab-list
+  playwright-cli -s=task attach --cdp="$CDP_URL" &&
+  playwright-cli -s=task tab-list
 ```
 
 The Node command reads the shared endpoint from `agents/mcp.json`. The Node
 grant is for this reader. If the reader or attach fails, stop before tab commands
 and report the error; do not reuse an earlier URL or guess a port.
 
-Only when the task needs an isolated browser, use
-`playwright-cli -s=task open --browser=chromium` **instead of attach**.
-Do not silently substitute it for Brave. If CDP returns `ECONNREFUSED`, stop
-and read [CDP recovery](references/session-management.md#brave-on-the-mac).
-
 Select the requested existing tab with `playwright-cli -s=task tab-select 0`
 (replace `0` from `tab-list`), or create a task tab with
-`playwright-cli -s=task tab-new https://example.com`. Navigate only the intended
-tab. The commands below are choices, not a script; use only needed actions:
+`playwright-cli -s=task tab-new URL`. Use only requested URLs in the intended
+tab. Choose the actions you need and replace `URL` and the sample refs:
 
 ```bash
-playwright-cli -s=task goto https://example.com
+playwright-cli -s=task goto URL
 playwright-cli -s=task snapshot
 playwright-cli -s=task click e5
 playwright-cli -s=task fill e7 "search text"
@@ -75,13 +75,12 @@ Inspect the result, not just command success. Before retrying a failed
 submission, check whether it took effect.
 
 After verification, use `playwright-cli -s=task detach` for this task's
-attachment, or `playwright-cli -s=task close` for its isolated browser.
+attachment, or `playwright-cli -s=task close` only for a browser the CLI opened.
 Follow the completion rules below.
 
 ## Choose a Task
 
-Load a reference only when a condition below applies. Routine setup above
-does not require session management or the command catalog.
+Load additional references only when a condition below applies.
 
 | Task | Read |
 | --- | --- |
@@ -100,7 +99,7 @@ does not require session management or the command catalog.
 ## Completion
 
 Stop when the outcome is verified or a concrete blocker prevents it. For test
-debugging, use the session printed by the background test runner, not Brave.
+debugging, use the session printed by the background test runner.
 Verify the final page state against the request. After a test fix, stop the
 task's background debug run and rerun the affected test without debug mode.
 Stop and save task-started traces/recordings, then perform scoped cleanup and
