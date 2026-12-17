@@ -45,7 +45,7 @@ Existing files at any other link target move to a timestamped directory under
 
 Browser control uses the shared `playwright-cli` skill and the `chrome-devtools`
 MCP server from `agents/mcp.json`. `settings.json` lists `playwright-cli *` in
-the sandbox's excluded commands so it can reach Brave. See
+the sandbox's excluded commands so it can reach the Mac browser. See
 [`agents/README.md`](../../agents/README.md#mcp-servers).
 
 Start a new shell and restart Claude Code after installation.
