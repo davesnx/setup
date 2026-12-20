@@ -1,6 +1,6 @@
 ---
 name: create-pr
-description: Use when asked to open, create, submit, or prepare a pull request, or to write or edit a PR title or body. Checks readiness, runs comment-purge and a code review on the outgoing diff, writes in repository terms with behavioral evidence and a merge-risk line, and publishes a draft only with explicit authorization. Not for commit messages; use github for those.
+description: Use when asked to open, create, submit, or prepare a pull request, or to write or edit a PR title or body. Checks readiness, runs comment-purge and a code review on the outgoing diff, writes in repository terms with behavioral evidence and a merge-risk line, and publishes an authorized PR as a draft by default. Not for commit messages; use github for those.
 ---
 
 # Create a PR
@@ -45,30 +45,32 @@ behavior. Existing PR prose is a claim to verify, not proof.
 Confirm one coherent requested outcome, no secrets, and no unrelated changes.
 Keep required generated files. Flag mixed scope; do not hide it in prose or
 rewrite history. An empty aggregate diff means there is no PR to create.
-Leave unrelated work untouched. Never stage or commit other sessions' uncommitted
-work just to create a PR. Commit your own verified work under the standing
-authorization in the global Working Style.
+Leave unrelated work untouched. A PR request does not authorize a commit.
+If the requested outcome needs uncommitted work, identify your own changes
+and obtain explicit commit approval before staging them. Use `github` for
+approved commits. Never stage or commit another session's work.
 
 ## 3. Readiness
 
-Read and apply the global [Green Build Gate](../../AGENTS.md#green-build-gate)
-and [Working Style](../../AGENTS.md#working-style): they own validation, hook
-protection, and isolation. Validate the final committed candidate and every
-outgoing commit, not a working tree with extra edits. Confirm regression coverage
-for bug fixes. Missing coverage returns the task to implementation.
+Apply the global [Green Build Gate](../../../AGENTS.md#green-build-gate) and
+[Git rules](../../../AGENTS.md#git) for validation, isolation, and publication.
+Validate the final committed candidate and every outgoing commit in isolation
+from extra edits. Confirm regression coverage for bug fixes. Missing coverage
+returns the task to implementation.
 
-Before publishing, read [comment-purge](../comment-purge/SKILL.md) and apply it
-to the outgoing diff. A PR request authorizes that comment cleanup, its issues,
-and its plan entries, but no other source edits and no wider scope. Commit the
-cleanup separately through `github`, then repeat affected inspection and checks.
-For a title/body-only request, skip cleanup. Stop for unresolved cleanup findings or blockers.
+Before publishing, classify comments on the outgoing diff using
+[comment-purge](../comment-purge/SKILL.md). If cleanup requires a new commit
+and approval does not cover it, describe the cleanup and ask for commit
+permission before taking action. With approval, limit cleanup to that diff,
+commit it separately through `github`, then repeat affected inspection and
+checks. Unresolved cleanup blocks publication. Skip cleanup for title/body only.
 
-After cleanup, review the outgoing diff (`<base-ref>...HEAD`): run the built-in
-`/code-review` skill at medium effort, or a reviewer subagent on a different
-model where there is none. A confirmed correctness or security bug blocks
-publication. Report each finding; fix
-one only when the user's request authorizes source edits, then repeat affected
-checks and the review. For a title/body-only request, skip the review.
+After cleanup, run the [review loop](../github/references/review-loop.md)
+at medium effort on the full outgoing diff (`<base-ref>...HEAD`). A PR
+request alone does not authorize source fixes or new commits. After approved
+fixes, recheck the committed candidate and every outgoing commit. Block
+publication until review passes on the current diff. Skip review for a
+title/body-only request.
 
 Failed, unavailable, or unknown required checks and unsupported behavioral
 claims block publication, including drafts. Omit behavioral evidence when there
@@ -133,8 +135,9 @@ tracked source, read it back, and use `--body-file`. Keep drafting notes out.
 
 ## 5. Publish
 
-Create or update only with explicit publishing authority. Push without force
-under the standing authorization after readiness passes. Confirm the selected remote head SHA
+After readiness passes, push approved commits to the user's feature branch
+without force and open the PR as the global Git rules allow. Other pushes
+and edits to existing PRs require explicit permission. Confirm the remote head SHA
 matches the reviewed candidate before publishing; otherwise inspect the difference
 and repeat affected checks and writing. Recheck the exact existing-PR lookup
 before creation to avoid duplicates.

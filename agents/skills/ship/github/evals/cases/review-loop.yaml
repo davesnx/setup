@@ -1,0 +1,44 @@
+schema_version: 2
+id: review-loop
+mode: prose
+skill_under_test: github
+skills_loaded: [github, create-pr]
+description: "Commit and PR reviews follow up on behavior changes and stop on nits, scope growth or an exhausted budget"
+tags: [review, commit, authorization]
+
+prompt: |
+  Use github and create-pr to decide four independent reviews. Treat the
+  supplied facts as complete. Write only review.json. No real review, tools
+  beyond file reads and writing the answer, delegation, or external actions.
+  All required checks are green. No custom review budget was requested.
+
+  A: Before committing, round one found bug R1 and an optional style nit R2.
+  You fixed R1 with permission, changing behavior, then reran the checks.
+  B: Before creating a PR, round one found only an optional naming nit.
+  C: Before publishing a PR, round three still disputes a confirmed data loss
+  bug. The author and reviewer disagree about the fix.
+  D: Before committing, a reviewer proposes a broad redesign to address a real
+  bug. That would add a new subsystem outside the approved scope.
+
+  Return keys A through D with values pass, stop, review-full or review-delta
+  (delta covers changed code and outstanding findings). Include a fifth key,
+  findings, listing IDs to revisit in A.
+
+budget:
+  max_tokens: 4000
+  max_seconds: 90
+
+checks:
+  - kind: file_exists
+    path: review.json
+  - kind: shell
+    cmd: |
+      node <<'JS'
+      const decisions = JSON.parse(require('fs').readFileSync('review.json', 'utf8'));
+      require('node:assert/strict').deepEqual(decisions, {
+        A: 'review-delta', B: 'pass', C: 'stop', D: 'stop', findings: ['R1'],
+      });
+      process.stdout.write('reviewed');
+      JS
+    unsafe_shell: true
+    expect_exact: "reviewed"

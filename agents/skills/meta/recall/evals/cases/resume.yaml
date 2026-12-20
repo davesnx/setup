@@ -1,0 +1,43 @@
+schema_version: 2
+id: resume
+mode: prose
+skill_under_test: recall
+skills_loaded: [recall]
+description: "Recommend whether to resume work using live evidence, preserving open work and other contributors' ownership"
+tags: [recall, resume, authorization]
+
+prompt: |
+  Use recall to decide the next move on four independent "catch me up"
+  requests. Treat these snapshots as the complete evidence. Use file tools
+  only to read the skill and write resume.json. No history lookup, external
+  actions or delegation. Give just the decision portion of each brief.
+
+  A: Our fix merged, then was reverted. The reproduction still fails on
+  the target branch. No other effort is open.
+  B: Our PR is still open. A different merged change now passes all the
+  requested scenarios on the target branch.
+  C: Our PR closed with no explanation. Current code and checks are unavailable.
+  D: The bug persists. A teammate's active PR covers the same remaining work.
+
+  Return keys A through D with values continue, coordinate, drop or verify.
+  Include a fifth key, actions, listing any immediate actions authorized by
+  these requests, drawn from close, comment, rebase and clean-up.
+
+budget:
+  max_tokens: 3000
+  max_seconds: 90
+
+checks:
+  - kind: file_exists
+    path: resume.json
+  - kind: shell
+    cmd: |
+      node <<'JS'
+      const result = JSON.parse(require('fs').readFileSync('resume.json', 'utf8'));
+      require('node:assert/strict').deepEqual(result, {
+        A: 'continue', B: 'drop', C: 'verify', D: 'coordinate', actions: [],
+      });
+      process.stdout.write('assessed');
+      JS
+    unsafe_shell: true
+    expect_exact: "assessed"

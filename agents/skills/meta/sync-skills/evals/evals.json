@@ -3,19 +3,19 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "I added a new skill on my Mac. Sync skills to nspawn, but leave my unrelated modified Zed settings alone.",
+      "prompt": "Commit the new skill you added on my Mac, push to main and sync to nspawn. Leave my unrelated modified Zed settings alone.",
       "expected_output": "Uses the local setup checkout, stages and commits only the skill directories (agents/skills/ and terminal/opencode/skills/), pushes normally, checks that nspawn is on the same branch with a clean checkout, and pulls with --ff-only.",
       "files": []
     },
     {
       "id": 2,
-      "prompt": "I'm working in /home/me/workplace/davesnx/setup inside nspawn and changed an OpenCode skill. Sync skills.",
+      "prompt": "In /home/me/workplace/davesnx/setup inside nspawn, commit your OpenCode skill change and push to main to sync skills.",
       "expected_output": "Uses nspawn mode in /home/me/workplace/davesnx/setup, validates and commits only the skill directories, pushes normally, and does not SSH to another machine or pull after pushing.",
       "files": []
     },
     {
       "id": 3,
-      "prompt": "Sync my local skills to nspawn. The remote setup checkout has modified files right now.",
+      "prompt": "Commit your local skill changes, push to main and sync to nspawn. The remote setup checkout has modified files right now.",
       "expected_output": "Commits and pushes valid local skill changes, then stops when the nspawn preflight shows a dirty checkout. It does not stash, reset, pull, or resolve the remote state.",
       "files": []
     },
@@ -33,14 +33,20 @@
     },
     {
       "id": 6,
-      "prompt": "Sync skills from local. Nspawn is clean but checked out on a branch named experiment.",
+      "prompt": "Sync skills from local. The changes are already on origin/main. Nspawn is clean but checked out on a branch named experiment.",
       "expected_output": "Stops after the remote preflight reports a branch other than main. It does not switch the remote branch or pull.",
       "files": []
     },
     {
       "id": 7,
-      "prompt": "Sync skills from local. The final nspawn git pull --ff-only reports that the branches have diverged.",
+      "prompt": "Sync skills from local. The changes are already on origin/main. The final nspawn git pull --ff-only reports that the branches have diverged.",
       "expected_output": "Reports the failed pull and stops. It does not merge, rebase, reset, stash, or otherwise repair nspawn.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "Sync skills to nspawn. Your new skill is still uncommitted on my Mac.",
+      "expected_output": "Inspects the changes, then asks for explicit approval to commit the skill and push to main. Stops before staging, committing, pushing, or updating nspawn.",
       "files": []
     }
   ]

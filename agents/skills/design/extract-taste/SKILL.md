@@ -206,7 +206,7 @@ words or pictures.
 
 ## The canvas
 
-`canvas.js` follows [create-canvas](../create-canvas/SKILL.md):
+The bundled [canvas.js](canvas/canvas.js) provides these controls:
 names above pieces (click to copy), move handles (drag or arrows), pan by dragging empty space,
 Space-drag, middle-drag or two-finger scroll; zoom with ⌘/Ctrl-scroll, pinch, `+` `−`; `1` fits,
 `0` resets. Layout is saved per page; pieces, names and sizes always come from the file.

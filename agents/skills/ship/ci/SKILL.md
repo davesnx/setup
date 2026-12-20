@@ -11,10 +11,10 @@ Find checks, route them to the correct provider, and act only within the request
 ## Modes
 
 - **Inspect and plan**: Use when the user asks to debug, inspect, summarize, or propose a plan. Diagnose failures, present the smallest fix plan, and wait for explicit approval before editing files.
-- **Watch**: Observe current checks without edits, retries, commits, or pushes. A watch request, including "watch until green", does not authorize fixes or require push authorization.
-- **Fix and loop**: A fix request authorizes focused local edits and checks, and commit and push of the verified fix under the standing authorization. It does not authorize retries. An ambiguous "loop until green" request permits observation only until mutation authority is clear.
+- **Watch**: Observe current checks without edits, retries, commits, or pushes. A watch request, including "watch until green", does not authorize fixes or require push authorization. For a whole PR including reviews and merge readiness, use GitHub's [PR follow-through](../github/references/pr-follow-through.md) with this same watch.
+- **Fix and loop**: A fix request authorizes focused local edits and checks only. An ambiguous "loop until green" request permits observation only until mutation authority is clear.
 - **Retry**: Retry only when requested or separately approved and supported by flake evidence. Retry authority does not authorize edits or publication.
-- **Publish**: Commit and push of a verified fix is authorized by default, through the `github` skill's commit flow. Opening or updating a PR is not; it needs an explicit request. Inspect, watch, and retry authority do not imply publication authority.
+- **Publish**: Require explicit user permission to commit. Use the `github` commit workflow and the global [Git rules](../../../AGENTS.md#git) for pushes and PRs. Inspect, watch, and retry requests confer no publication authority.
 
 ## 1. Resolve The Target
 
@@ -68,7 +68,7 @@ Stop when required checks pass, a terminal failure or blocked state needs action
 
 1. Apply one focused fix at a time.
 2. Run the repository's relevant local checks.
-3. Publish the verified fix through the `github` skill's commit flow.
+3. If commit approval covers this fix, follow **Publish**. Otherwise stop before staging and report the local result and missing approval.
 4. After the push, resolve the new target and complete check set from every provider.
 5. Observe pending builds within the Watch bounds above.
 6. Repeat until all required checks pass or a concrete blocker prevents progress.

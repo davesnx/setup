@@ -8,8 +8,9 @@ compatibility: Requires Git and an SSH host named nspawn. Uses /Users/davesnx/Co
 
 Synchronize the skill directories through Git: `agents/skills/` (shared by every
 harness) and `terminal/opencode/skills/` (OpenCode-only skills). Below, "the
-skill directories" means exactly those two paths. A sync request authorizes the required commit, push, SSH connection, and pull, but no
-other repository changes.
+skill directories" means exactly those two paths. A sync request covers the
+SSH connection and fast-forward pull. Follow the [global Git rules](../../../AGENTS.md#git)
+for commits and pushes to `main`.
 
 ## Safety Rules
 
@@ -53,10 +54,11 @@ publish unrelated local commits.
 
 ## 3. Validate And Commit Skill Changes
 
-If the skill directories have changes:
+If the skill directories are clean, skip to step 4. Otherwise identify your
+own edits. Stop if the sync would include someone else's uncommitted work.
+Before staging, ask for any missing approval to commit and push to `main`.
 
-1. Stage only the skill directories with
-   `git add -- agents/skills terminal/opencode/skills`.
+1. Stage only approved skill changes by explicit path.
 2. Inspect the staged diff and confirm that every staged path is under the
    skill directories.
 3. Determine and run the repository-required format, lint, build, and relevant
@@ -71,15 +73,13 @@ If the skill directories have changes:
    files, or left required checks stale against the final tree, stop and report
    it.
 
-If the skill directories have no changes, do not create an empty commit. Continue so an
-existing local commit can still be pushed and, in local mode, pulled by nspawn.
-
 ## 4. Push
 
-Recheck every commit in `origin/main..HEAD` and confirm that each changed path
-is under the skill directories. Then push the explicit non-force refspec
-`HEAD:refs/heads/main` to `origin`. Do not add an upstream, change branches, or
-force the push without explicit user approval.
+If `origin/main..HEAD` is empty, skip to step 5. Otherwise recheck every
+outgoing commit and confirm that each changed path is under the skill
+directories. Require explicit user approval to push those commits to `main`.
+Push `HEAD:refs/heads/main` to `origin` without force. Do not add an upstream
+or change branches.
 
 Stop if the push fails.
 

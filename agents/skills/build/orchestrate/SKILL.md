@@ -16,9 +16,12 @@ For a kickoff-only request, write the brief without starting implementation.
 Only the parent performs authorized Git writes. This skill grants no authority
 to commit, push, merge, or publish.
 
-Only when requested completion includes a merge-ready PR, read
-[PR follow-through](references/pr-follow-through.md). Readiness is separate from
-merge authority.
+When requested completion includes a merge-ready PR, load `github` and use
+its [PR follow-through](../../ship/github/references/pr-follow-through.md).
+Only the parent posts replies, resolves threads or performs an authorized
+merge. Children can diagnose, fix owned files and draft replies. Verify
+their evidence first.
+Assign a single wait owner and pass the same deadline to every descendant.
 
 ## Establish scope
 
@@ -96,7 +99,8 @@ The parent may integrate results and make small edits. Arrange ownership before
 touching a child's files, and do not duplicate work that is still assigned.
 Use targeted checks during iteration. When the risk warrants it, request one
 independent review focused on security, difficult-to-reverse changes, or affected
-behavior. Resolve findings without adding a chain of repeated reviews.
+behavior. Keep this integration review separate from the required commit and
+PR review steps.
 
 Before completion, the parent directly inspects the full task diff, checks each
 criterion, and exercises the integrated result. Run fresh repository-required

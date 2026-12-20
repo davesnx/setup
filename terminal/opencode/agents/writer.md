@@ -69,6 +69,5 @@ intended meaning, and contains no unsupported additions. For developer
 documentation, use the final review checklist in `technical-docs`. PR titles
 and bodies use the recheck step in `create-pr` instead.
 
-Preparing text is not permission to publish or send it. Each action needs
-explicit user authorization. Commit and push follow the standing authorization
-in the global rules.
+Require explicit user permission to publish, send, or commit text. For approved
+commits, use `github` and follow the global Git rules for pushes and PRs.

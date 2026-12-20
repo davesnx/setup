@@ -1,14 +1,13 @@
 # Commit
 
 Generate a concise commit message, validate the exact final change, and create
-the commit without bypassing repository hooks. By default, commit only the work
-from the current session. Leave unrelated changes out, whether they existed
-before the session or were made during it by the user, another agent, or another
-process. Expand this scope only when the user explicitly asks.
+the commit without bypassing repository hooks. Commit only your own work with
+explicit user permission. Leave unrelated changes and other contributors' work
+untouched.
 
-Before this workflow, read the global [Green Build Gate](../../../AGENTS.md#green-build-gate)
-and [Working Style](../../../AGENTS.md#working-style). They own validation,
-hook protection, and isolation of unrelated work.
+Before this workflow, read the global [Green Build Gate](../../../../AGENTS.md#green-build-gate)
+and [Git rules](../../../../AGENTS.md#git). They own validation, hook protection,
+isolation, and publication.
 
 ## Inputs
 
@@ -27,7 +26,7 @@ hook protection, and isolation of unrelated work.
    - Identify the session's work from the conversation, edit history, and any
      starting diff. A file's modification time or staged state does not prove
      that its changes belong to this session. If ownership is unclear, ask
-     before including the uncertain changes.
+     whose changes they are before proceeding.
    - When the branch has an upstream, run `git fetch`, then
      `git rev-list --left-right --count @{u}...HEAD`. If the first number is
      not 0, the branch is behind: fast-forward or merge before step 8, so
@@ -92,9 +91,9 @@ hook protection, and isolation of unrelated work.
 
 7. **Finalize the commit message**:
 
-   When the user asked to create a commit, use the drafted message and continue
-   without asking them to confirm it. If the user asked only for a message or
-   plan, provide that output and stop without committing.
+   For a message or plan only, return it and stop. Continue to cleanup,
+   staging, and commit only if the user explicitly approved committing these
+   changes. Do not ask for a second confirmation of the message.
 
 8. **Validate the final change**:
 
@@ -111,10 +110,9 @@ hook protection, and isolation of unrelated work.
    authorizes that cleanup, its issues, and its plan entries in that diff only,
    not behavior changes or a wider scope. Name the filed issues in the report.
 
-   Then run the built-in `/code-review` skill at low or medium effort on the
-   selected diff, or a reviewer subagent on a different model. Fix confirmed
-   findings, or report them, before committing. Edits after the review
-   repeat step 8.
+   Repeat step 8 after cleanup edits. Run the [review loop](review-loop.md)
+   at low or medium effort on the selected diff. Repeat step 8 after each
+   authorized fix. Proceed to staging only when the review passes.
 
 10. **Stage and inspect the intended change**:
 
@@ -153,9 +151,9 @@ hook protection, and isolation of unrelated work.
   commit. Report the message after the commit succeeds.
 - NEVER include files that look like secrets (.env, credentials, tokens).
 - NEVER amend existing commits unless the user explicitly asks.
-- Push the committed work without force to its upstream branch after the
-  required checks pass, only where Working Style allows it; otherwise ask.
-  NEVER force push unless the user explicitly asks.
+- After verification, follow the global Git rules for pushing approved commits
+  to the user's feature branch and opening a PR. Ask before any other push,
+  including a force-push.
 - If there are no changes from the current session to commit, tell the user
   and stop, even if unrelated changes remain.
 - If the diff is very large, summarize the key themes rather than listing every change.

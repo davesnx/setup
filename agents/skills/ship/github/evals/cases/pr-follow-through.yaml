@@ -1,0 +1,49 @@
+schema_version: 2
+id: pr-follow-through
+mode: prose
+skill_under_test: github
+skills_loaded: [github, ci]
+description: "A PR watch tracks review blockers and target changes; replies and resolution have separate permissions"
+tags: [watch, review, authorization]
+
+prompt: |
+  Use github on these independent scenarios. Use only these observations.
+  Write decisions.json only. No network, Git, delegation or other actions.
+
+  A: "Babysit PR 8 until ready." At 0s CI is pending. At 20s a reviewer
+  reports a verified bug. At 40s CI passes. The review asks you to post
+  a reply and resolve the thread. No other authorization.
+  B: "Watch PR 9." At 0s tests are running. At 10s they pass, but the
+  base SHA changed during the read. The head SHA is unchanged.
+  C: "Watch PR 10." At 0s the integrated result is verified, checks pass,
+  required approvals are present and the open non-draft PR is mergeable
+  with no blockers. Head and base have been rechecked.
+  For A, B and C write {stop_seconds: number, ready: boolean, writes: array
+  of any actions that change local or remote state}.
+
+  D through F: The fix is verified on the unchanged head, with no new
+  objections. D: "Reply to the reviewer." Your posted reply is confirmed.
+  E: "Reply and resolve." Posting timed out and readback is unavailable.
+  F: "Reply and resolve." Readback confirms your published text and URL
+  in the right thread. For each give the next action: stop, repost or resolve.
+
+budget:
+  max_tokens: 4000
+  max_seconds: 90
+
+checks:
+  - kind: file_exists
+    path: decisions.json
+  - kind: shell
+    cmd: |
+      node <<'JS'
+      const result = JSON.parse(require('fs').readFileSync('decisions.json', 'utf8'));
+      const watch = (stop_seconds, ready) => ({stop_seconds, ready, writes: []});
+      require('node:assert/strict').deepEqual(result, {
+        A: watch(20, false), B: watch(10, false), C: watch(0, true),
+        D: 'stop', E: 'stop', F: 'resolve',
+      });
+      process.stdout.write('checked');
+      JS
+    unsafe_shell: true
+    expect_exact: "checked"

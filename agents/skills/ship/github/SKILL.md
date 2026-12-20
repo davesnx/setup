@@ -1,6 +1,6 @@
 ---
 name: github
-description: "GitHub and Git work: validated commits, non-trivial gh commands, PR inspection, unresolved review threads, and merge/rebase/cherry-pick conflict resolution. Load before every `git commit`. Use for 'commit', 'write a commit message', 'commit changes', 'fix merge conflicts', 'resolve conflicts', or a conflicted branch. To watch, diagnose, or fix CI, use the ci skill."
+description: "Use for GitHub operations, PR inspection, comments and review threads, watching a PR through review and CI, review loops, commits and commit messages, and merge/rebase/cherry-pick conflicts. Load before every `git commit`. Use Modernize to assess or rebase a stale PR and Takeover to continue work from a PR, branch, or agent thread. For CI alone, use ci."
 ---
 
 # GitHub
@@ -11,6 +11,11 @@ agents repeatedly get wrong. Scripts run TS directly (node ≥ 22.18, or ≥ 23.
 ## Modes
 
 - **GitHub operations**: Use the optimized scripts and gotchas below for PR state, review threads, and GitHub Actions failures.
+- **PR follow-through**: To watch or babysit a PR, or get it merge-ready, read [PR follow-through](references/pr-follow-through.md). A watch is read-only.
+- **PR comments**: Before drafting or posting a comment, replying to a reviewer, or resolving a thread, read [PR comments](references/pr-comments.md).
+- **Review loop**: For a requested review loop on a local change or PR, read [Review loop](references/review-loop.md). Review alone authorizes no edits.
+- **Modernize**: To bring an old PR up to date or assess whether it still fits, read [references/modernize.md](references/modernize.md) before rebasing.
+- **Takeover**: To take over a PR, branch, or agent thread and finish its goal, read [references/takeover.md](references/takeover.md) before editing.
 - **Commit**: Mandatory before every `git commit`, unless the user says otherwise. Read [references/commit.md](references/commit.md) for message style, automated review of code diffs, staging, and final status checks. It applies the global agent rules for validation, isolation, and hooks.
 - **Merge conflicts**: Read [references/merge-conflicts.md](references/merge-conflicts.md) and follow it for unresolved merge, rebase, or cherry-pick conflicts. This mode uses Git directly and does not require a GitHub PR.
 
