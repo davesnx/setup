@@ -1,5 +1,6 @@
 ---
 name: million-dollar-weekend
+disable-model-invocation: true
 description: |
   Noah Kagan's three-step Million Dollar Weekend process — find a problem, run the One-Minute Business Model, validate by getting three paying customers in 48 hours (no money spent, no product built). Forces real cash collection up front, not building or pitching.
   Use when the user mentions "Million Dollar Weekend", "Noah Kagan", "AppSumo", "Freedom Number", "Coffee Challenge", "Dream Ten", "Law of 100", "One-Minute Business Model", "48-Hour Money Challenge", "Customer First Approach", "Rejection Goals", or "NOW Not How". Also trigger on "start a business this weekend", "validate an idea in 48 hours", "first three customers", "afraid to ask for money", "no business ideas", "presell before I build", or "side hustle without quitting".

@@ -1,5 +1,6 @@
 ---
 name: millionaire-fastlane
+disable-model-invocation: true
 description: |
   Evaluate business ideas, wealth plans, and career paths using MJ DeMarco's Fastlane framework, including the Sidewalk/Slowlane/Fastlane roadmaps and CENTS commandments.
   Use for idea scoring, scalability, escaping time-for-money work, and comparing fast wealth creation against slowlane advice.

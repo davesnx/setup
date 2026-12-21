@@ -145,7 +145,7 @@ printf 'b3\n' >"$work/skills/stack/beta/SKILL.md"
 pin_before=$(pin_of upstream.git)
 "$vendor" push --branch feature -m 'beta' >/dev/null 2>&1
 git -C "$work/seed" fetch -q origin feature
-if git -C "$work/seed" show origin/feature:skills/beta/SKILL.md | grep -qx b3 &&
+if grep -qx b3 < <(git -C "$work/seed" show origin/feature:skills/beta/SKILL.md) &&
   [ "$(pin_of upstream.git)" = "$pin_before" ]; then
   ok 'push --branch publishes a branch and keeps the pin'
 else

@@ -1,5 +1,6 @@
 ---
 name: feynman
+disable-model-invocation: true
 description: Deep-understand any concept by explaining it simply until all gaps are exposed and filled. Use when the user wants to explain a concept themselves and have the gaps found, such as 'feynman', 'let me explain X', 'test my understanding', or 'check my explanation'. Not for 'explain X' or 'how does X work' questions, or for being taught; use socratic-tutor for that.
 ---
 

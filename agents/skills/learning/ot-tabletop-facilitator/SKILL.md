@@ -1,5 +1,6 @@
 ---
 name: ot-tabletop-facilitator
+disable-model-invocation: true
 description: Run a structured OT/ICS cybersecurity tabletop exercise. Use when facilitating, designing, or analyzing a tabletop exercise for industrial control systems, SCADA, PLCs, OT networks, or critical infrastructure. Activates on phrases like "run a tabletop", "tabletop exercise", "SCADA drill", "ICS incident simulation", or "OT security exercise".
 license: MIT
 metadata:
