@@ -1,5 +1,6 @@
 ---
 name: sparring
+disable-model-invocation: true
 description: Rehearse a hard one-on-one conversation against a realistic counterpart before having it for real - giving tough feedback, a performance conversation, letting someone go, asking for a raise or promotion, negotiating an offer or a vendor deal, pushing back on your boss, saying no, resolving a conflict with a peer, resigning. The AI plays the other person in character with believable emotions and hidden interests, reacts to exactly what the user says, optionally whispers coaching tips, then debriefs with a scorecard, the turning points, better lines, and a script for the real conversation. Use when the user says practice, rehearse, role-play, mock negotiation, how do I tell my boss or report, or 陪练, 模拟对话, 谈薪, 提离职, 绩效面谈, 裁员沟通, 怎么拒绝领导, 跟同事吵架了.
 license: MIT
 metadata:

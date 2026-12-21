@@ -1,5 +1,6 @@
 ---
 name: validate-idea
+disable-model-invocation: true
 description: Validate a business idea using the minimalist entrepreneur framework. Use when someone has a business idea and wants to test if it's worth pursuing before building anything.
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: murder-board
+disable-model-invocation: true
 description: Hostile-but-fair rehearsal panel that grills the user before a high-stakes moment - exec or leadership review, budget or headcount ask, board meeting, investor pitch, job interview, thesis defense, promotion committee, design review, press or all-hands Q&A. Reads the user's real material (deck, doc, PRD, resume, plan), seats a panel modeled on the real audience, ranks the questions most likely to sink them by Kill Score, red-pens the deck or report itself, drills them live one question at a time, scores every answer with a better answer, and ends with a one-page prep sheet. Use when the user says murder board, prep me for, what will they ask, stress-test my pitch or deck, mock interview, rehearse my presentation, or in Chinese 灵魂拷问, 模拟提问, 领导会问什么, 汇报/述职/答辩/面试/路演/竞聘/评审 前准备.
 license: MIT
 metadata:

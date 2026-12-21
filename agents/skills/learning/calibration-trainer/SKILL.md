@@ -1,5 +1,6 @@
 ---
 name: calibration-trainer
+disable-model-invocation: true
 description: Probability calibration training skill for improving forecast accuracy and reducing overconfidence
 allowed-tools:
   - Read
