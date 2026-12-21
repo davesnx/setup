@@ -3,7 +3,7 @@
   "share": "disabled",
   "autoupdate": "notify",
   "snapshot": true,
-  "model": "openai/gpt-6-astra",
+  "model": "openai/gpt-6.3-astra",
   "small_model": "openai/gpt-5.6-luna",
   "agents": {
     "general": {
@@ -19,12 +19,7 @@
   },
   "plugins": ["@tarquinen/opencode-dcp@3.2.2"],
   "plugin": [
-    "opencode-goal-plugin@0.9.0",
-    "cursor-oauth-opencode@0.22.1",
-    "./plugins/opencode-notify/src/notify.ts",
     ["@plannotator/opencode@0.27.12", { "workflow": "user-managed" }],
-    "./agent-permission-boundaries.mjs",
-    "./vendor/i-have-adhd/.opencode/plugins/i-have-adhd.mjs",
   ],
   "provider": {
     "openai": {
@@ -89,11 +84,6 @@
     "research": {
       "description": "Research a question from primary sources and save cited notes",
       "template": "Load the `how` skill, save a research note, and follow it for this request: $ARGUMENTS",
-      "agent": "build",
-    },
-    "goal": {
-      "description": "Set a session-scoped goal and auto-continue until complete.",
-      "template": "$ARGUMENTS",
       "agent": "build",
     },
   },
