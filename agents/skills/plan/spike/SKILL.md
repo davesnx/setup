@@ -1,11 +1,27 @@
 ---
 name: spike
-description: Build a throwaway spike that answers one question about how something should look, behave, or perform, then report what it showed. Use for "spike X", "prototype X", "try whether X works", or when a grilling design walk or a wayfinder Prototype ticket needs one. Not for production code; use implement or tdd.
+description: Build a throwaway spike that answers one question about how something should look, behave, or perform, then report what it showed. Use for "spike X", "prototype X", "try whether X works", testing an apparent tool, API, or library limit from first principles, or when a grilling design walk or a wayfinder Prototype ticket needs one. Not for production code; use implement or tdd.
 ---
 
 # Spike
 
 A spike is a throwaway artifact that answers one question with evidence.
+
+## When the question is about a limit
+
+Pin down the claim, its source, the version and an input that should fail.
+Trace the operation to the layer that rejects it. Look for a counterexample
+in the specification, implementation or a working caller. A missing option
+in a wrapper tells you little about what the underlying system supports.
+
+Compare working within the limit, changing a layer the project controls and
+maintaining a small replacement. Include upkeep in the comparison. Choose
+the cheapest experiment that could rule out your preferred option and state
+what result would do so. If the user only asked for analysis, recommend that
+experiment and stop. Otherwise run the spike below, distinguishing measured
+limits from assumptions in the report.
+
+## Run the spike
 
 1. **Name the question.** Write it as one sentence that the spike can
    answer yes or no, or with a number: "Does the parser keep up with 10 MB

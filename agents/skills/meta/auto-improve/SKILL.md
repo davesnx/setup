@@ -1,6 +1,6 @@
 ---
 name: auto-improve
-description: Use proactively when a host requests an auto-improve checkpoint, after a lasting user correction, a reviewer finding of an agent mistake, or repeated misunderstandings or tool failures, or when a reusable workflow emerges. Reactions such as "what was that?" count as corrections. Also use when explicitly asked to auto-improve. Not a general code audit or routine cleanup.
+description: Use proactively when a host requests an auto-improve checkpoint, after a lasting user correction, a reviewer finding of an agent mistake, or repeated misunderstandings or tool failures, or when a reusable workflow emerges. Reactions such as "what was that?" count as corrections. Also use when explicitly asked to auto-improve or prevent recurring agent mistakes in a repository. Not a general code audit or routine cleanup.
 ---
 
 # Auto Improve
@@ -46,6 +46,28 @@ search unrelated conversations or projects for lessons.
    a script, lint rule, type, or runtime check for a rule that code can enforce.
    Read the host's actual hook interface before proposing hook behavior.
 4. Look for candidates in the [improvement areas](#improvement-areas).
+
+## Recurring repository mistakes
+
+Only when the user asks to investigate recurring agent mistakes in this
+repository, extend the read-only review to recent fixes, reverts, available
+review threads and local instructions. Cite two independent incidents per
+pattern. A review comment and the commit fixing it count as one. Start with
+the pattern that caused the most harm.
+
+For each pattern, propose the first practical way to prevent it:
+
+1. Remove the opportunity for error. For example, derive two lists from one
+   owner or expose a single public entry point.
+2. Make the invalid combination unrepresentable in the project's types.
+3. Add a lint or CI diagnostic that names the supported alternative. Respect
+   existing exceptions and flag only new violations if old ones remain.
+4. Exercise the broken behavior through the public interface.
+5. Document any judgment the contributor still has to make.
+
+Follow [Propose and Wait](#propose-and-wait). After approval, replay a cited
+mistake against the new safeguard in isolation and verify the corrected case
+passes. Report the evidence, what now catches the mistake and any gaps.
 
 ## Improvement Areas
 
