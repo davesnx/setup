@@ -15,6 +15,7 @@ export type LocalServer = {
   type: "local";
   enabled?: boolean;
   command: string[];
+  opencodeOnly?: { cwd: string; pool: boolean };
   environment?: Record<string, string>;
 };
 
@@ -41,7 +42,7 @@ export type Declaration = {
 export const source = join(import.meta.dirname, "mcp.json");
 
 const allowed = {
-  local: ["type", "enabled", "command", "environment"],
+  local: ["type", "enabled", "command", "environment", "opencodeOnly"],
   remote: ["type", "enabled", "url", "headers", "oauth"],
 };
 
@@ -70,6 +71,11 @@ function validateServer(name: string, raw: unknown): Server {
       fail(name, "command must be a non-empty array of strings");
     }
     if (s.environment !== undefined && !isStringMap(s.environment)) fail(name, "environment must map names to strings");
+    const options = s.opencodeOnly;
+    if (options !== undefined) {
+      if (!isObject(options) || typeof options.cwd !== "string" || !options.cwd || typeof options.pool !== "boolean" ||
+          Object.keys(options).length !== 2) fail(name, "opencodeOnly requires only cwd (string) and pool (boolean)");
+    }
   } else {
     if (typeof s.url !== "string" || s.url === "") fail(name, "url must be a non-empty string");
     if (s.headers !== undefined && !isStringMap(s.headers)) fail(name, "headers must map names to strings");

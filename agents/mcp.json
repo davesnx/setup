@@ -25,6 +25,17 @@
       "type": "remote",
       "enabled": true,
       "url": "https://api.mobbin.com/mcp"
+    },
+    "browse": {
+      "type": "local",
+      "command": ["{env:HOME}/.local/bin/browse", "mcp"],
+      "opencodeOnly": {
+        "cwd": "{env:HOME}",
+        "pool": true
+      },
+      "environment": {
+        "OPENCODE_BROWSER_RUNTIME": "auto-update"
+      }
     }
   },
   "hosts": {

@@ -31,14 +31,14 @@
       "browse": {
         "type": "local",
         "command": [
-          "/Users/davesnx/.local/bin/browse",
+          "{env:HOME}/.local/bin/browse",
           "mcp"
         ],
-        "cwd": "/Users/davesnx",
-        "pool": true,
         "environment": {
           "OPENCODE_BROWSER_RUNTIME": "auto-update"
-        }
+        },
+        "cwd": "{env:HOME}",
+        "pool": true
       }
     }
   }

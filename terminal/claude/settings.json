@@ -121,6 +121,7 @@
     ],
     "defaultMode": "auto"
   },
+  "model": "opus",
   "hooks": {
     "UserPromptSubmit": [
       {
@@ -272,6 +273,7 @@
   "skipDangerousModePermissionPrompt": true,
   "skipWorkflowUsageWarning": true,
   "preferredNotifChannel": "terminal_bell",
+  "switchModelsOnFlag": false,
   "showMessageTimestamps": true,
   "terminalProgressBarEnabled": true,
   "teammateMode": "in-process",
@@ -307,6 +309,5 @@
       "**Org-specific CLIs**: None configured"
     ]
   },
-  "teammateDefaultModel": "sonnet",
-  "switchModelsOnFlag": false
+  "teammateDefaultModel": "sonnet"
 }

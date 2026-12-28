@@ -23,6 +23,7 @@ export function toClaude(servers: Record<string, Server>): ClaudeConfig {
   for (const [name, server] of Object.entries(servers)) {
     if (server.enabled === false) continue;
     if (server.type === "local") {
+      if (server.opencodeOnly) continue;
       const [command, ...args] = server.command;
       const entry: StdioServer = { command: command as string, args };
       if (server.environment) entry.env = server.environment;
