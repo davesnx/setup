@@ -39,9 +39,6 @@
 
 - Create planning documents only on request. Under `$HOME/workplace`, read
   `$HOME/workplace/AGENTS.md` first if present and follow its rules.
-- Otherwise, put plans, briefs, and specs in `.workplace/plans/`
-  as `<slug>_PLAN.md`, `<slug>_BRIEF.md`, and `<slug>_SPEC.md`. Use
-  `.workplace/tasks/<NN>-<ticket-slug>.md` for local tickets.
 - Use the repository's tracker first, then Linear for Ahrefs (remote host
   `ahrefs-github.com` or owner `ahrefs`), then GitHub issues for GitHub
   remotes, then local tickets. Ask about missing labels; never invent them.

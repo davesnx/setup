@@ -17,7 +17,7 @@
   "watcher": {
     "ignore": [".opencode/**"],
   },
-  "plugins": ["@tarquinen/opencode-dcp@3.2.2"],
+  "plugins": ["@tarquinen/opencode-dcp@3.2.2", "github:davesnx/opencode-workplace"],
   "plugin": [
     ["@plannotator/opencode@0.27.12", { "workflow": "user-managed" }],
   ],
