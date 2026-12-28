@@ -41,6 +41,11 @@ copying sample content or forcing a quota of quirks. The requested voice, guide,
 and samples take priority over generic advice. Their absence does not block writing;
 use the supplied text, and ask only if an unresolved voice choice affects the work.
 
+When the guide defines V (voice), E (evidence), L (language) and F (formatting),
+apply the relevant rules at their stated strength. Preserve existing author
+choices without manufacturing quirks. Cite IDs only in editorial discussion,
+never in the article.
+
 Use the agreed reader, argument, order, and conclusion. Ask only questions that
 block the requested work. If a topic has no usable direction or structure, use
 `draft-blog-post` for that decision rather than inventing the author's

@@ -53,6 +53,11 @@ style preferences as preferences, not errors. Do not invent findings to fill a q
 
 ## 3. Report
 
+If `VOICE.md` defines R (review), use its applicable checks. Include the
+specific guide ID beside each finding it supports (for example, S.3 for a
+missing prerequisite). Check the ID against the guide. A departure from a
+default alone is not a defect.
+
 Lead with the most important findings. For each, give:
 
 1. Location and short quote (both locations for contradiction or repetition).

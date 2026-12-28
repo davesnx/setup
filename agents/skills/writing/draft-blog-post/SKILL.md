@@ -47,6 +47,10 @@ questions rather than requiring a separate approval of this summary first.
 
 ## 2. Choose the story
 
+If `VOICE.md` defines G (principles) and S (story), use them to check the
+opening, order and ending. Cite the relevant ID when explaining a proposed
+change to the author. Keep IDs out of the outline and respect contextual choices.
+
 Read [references/structures.md](references/structures.md) when choosing or changing
 the section order. Use the form that fits the material rather than filling a template.
 

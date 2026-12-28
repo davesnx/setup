@@ -3,4 +3,4 @@
 # Linked on the Mac only: remote machines are viewed from here.
 
 [hosts.nspawn]
-target = "nspawn"
+target = "nspawn-portless"
