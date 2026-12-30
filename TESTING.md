@@ -192,8 +192,8 @@ and launch the affected app or CLI. Check both ARM64 and x64 when changing nativ
 runtime selection.
 
 After a browser endpoint change, rerun both MCP renderers, restart the tools,
-and update the external SSH forward. Launch **Open Brave Agent** from Raycast
-and attach with the command in the [MCP guide](agents/README.md#mcp-servers).
+and update the external SSH forward. Follow the [MCP guide](agents/README.md#mcp-servers)
+to select the browser for each host and attach.
 The stubbed checks do not prove real browser startup or SSH forwarding.
 
 To make CI a merge gate, configure a GitHub branch ruleset for `main` that requires

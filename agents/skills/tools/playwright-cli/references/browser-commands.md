@@ -6,8 +6,10 @@ needed command or option; advanced session setup is not a prerequisite. The
 Commands below omit `-s` for brevity: add `-s=<task-session>` to each command,
 or set `PLAYWRIGHT_CLI_SESSION` to your task-owned session. Example refs such
 as `e5` and tab indices are placeholders; replace them from current output.
-`open`/`close` examples require a task-owned isolated browser. For the user's
-Brave, attach/detach instead and work in the intended tab.
+`open`/`close` examples require a browser the CLI launched for this task.
+For the user's Mac browser, use `attach`/`detach` and work in the intended tab.
+From nspawn, follow [Google Chrome from nspawn](session-management.md#google-chrome-from-nspawn)
+before using any example.
 
 ## Contents
 

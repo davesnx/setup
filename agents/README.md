@@ -81,16 +81,16 @@ OAuth callback port of each remote server and adds the Grafana and Buildkite
 servers that exist only on nspawn. Put a server that only some machines need in
 `hosts`, not in `servers`.
 
-`chrome-devtools` does not launch a browser. It attaches to the Brave that the
-Raycast command **Open Brave Agent**, `mac/raycast/raycast-open-chrome-agent.sh`,
-starts with CDP at the `--browser-url` endpoint in
-`servers.chrome-devtools.command`. To reach that address from nspawn, configure
-a `RemoteForward` in the Mac's `~/.ssh/config` to the declared port on the Mac.
-One shared MCP entry then serves both machines. Start Brave that way before
-using the browser tools.
+`chrome-devtools` attaches to the browser listening at the `--browser-url`
+endpoint in `servers.chrome-devtools.command`. Before using browser tools:
 
-The launcher reads the declaration relative to its source file with macOS
-`plutil`; it needs neither Node nor jq. Playwright reads the same endpoint with:
+- On nspawn, confirm the temporary Google Chrome profile on the Mac and
+  the SSH forward using the [Playwright setup](skills/tools/playwright-cli/references/session-management.md#google-chrome-from-nspawn).
+- Outside nspawn, the default is **Open Brave Agent** in Raycast.
+  `mac/raycast/raycast-open-chrome-agent.sh` reads the declaration relative
+  to its source file with macOS `plutil`. It needs neither Node nor jq.
+
+Playwright reads the same endpoint with:
 
 ```sh
 CDP_URL=$(node "${DOTFILES_PATH:?}/agents/mcp.ts" browser-url) &&

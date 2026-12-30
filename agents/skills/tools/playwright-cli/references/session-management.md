@@ -1,27 +1,55 @@
 # Browser Session Management
 
-Use this reference for failed CDP connections or advanced session needs.
-Routine attach/open is covered by the [common path](../SKILL.md#common-browser-task).
+Use this reference for browser requests from nspawn, failed CDP connections,
+or advanced session needs. See the [common path](../SKILL.md#common-browser-task)
+for the named attach command.
 Follow the [root safety rules](../SKILL.md#safety-and-ownership). Names below
 are examples, not permission to take over an existing session. Add
 `-s=<task-session>` to unqualified commands, or set `PLAYWRIGHT_CLI_SESSION`.
 
+## Google Chrome from nspawn
+
+On nspawn, run `node "${DOTFILES_PATH:?}/agents/mcp.ts" browser-url`. Stop on
+error. Use the returned `http://127.0.0.1:PORT` for CDP. Before attaching or
+listing tabs, establish what owns that port:
+
+- **Confirmed Chrome:** Reuse the window if the user has confirmed that the
+  forward reaches their isolated temporary Google Chrome profile on the Mac
+  for this task. Skip the launch.
+- **Unknown or busy:** Ask the user to identify the listener or free the port.
+  Leave other sessions alone. A successful CDP response, even `Chrome/...` in
+  `/json/version`, cannot establish the browser or profile.
+- **Brave Agent:** Ask the user to quit only **Brave Agent** when safe.
+  Leave regular Brave running.
+- **Free Mac port:** Read **Google Chrome for nspawn** in
+  `${DOTFILES_PATH:?}/mac/raycast/README.md`. Give the user the Mac Terminal
+  command with `PORT` replaced by the declared number. Append only the
+  requested URLs, each shell-quoted. Omit URL arguments if none were given.
+
+Once the user confirms the temporary Chrome window is ready, use the common
+path to attach. Whenever sign-in is needed, pause automation and recording.
+Wait for the user to sign in by hand in that window and confirm they're done.
+Never request credentials or copy authentication state.
+
+If confirmed Chrome is running but CDP is unreachable, ask the user to check
+`RemoteForward 127.0.0.1:PORT 127.0.0.1:PORT` for nspawn in the Mac's
+`~/.ssh/config` and reconnect SSH from the Mac. Use the declared port in both
+places. Retry after confirmation. If still blocked, stop and report the error.
+Never switch to Brave, a local browser, or a different port.
+
 ## Brave on the Mac
 
-The user's browser is Brave on the Mac. The Raycast command "Open Brave Agent"
-(`mac/raycast/raycast-open-chrome-agent.sh` in the setup repository) starts it
+Outside nspawn, the default is Brave on the Mac. The Raycast command
+"Open Brave Agent" (`mac/raycast/raycast-open-chrome-agent.sh`) starts it
 with CDP at the `--browser-url` endpoint in `agents/mcp.json` under
-`servers.chrome-devtools.command`. On nspawn, SSH must forward that declared
-port from the Mac. Read it with `node "${DOTFILES_PATH:?}/agents/mcp.ts" browser-url`.
+`servers.chrome-devtools.command`.
 
 When `attach` fails with `connect ECONNREFUSED` at the declared endpoint, nothing
 listens on the port. Stop and tell the user. Do not fall back to a headless
 browser unless they agree. Ask them to start Brave with CDP on the Mac, either
 with "Open Brave Agent" in Raycast or by running
 `mac/raycast/raycast-open-chrome-agent.sh` from the setup checkout in a Mac
-shell. On nspawn, the SSH session must also carry the declared port's forward from
-`~/.ssh/config`; if Brave is already running, ask them to reconnect SSH.
-Retry the common path's named `attach` command after they confirm.
+shell. Retry the common path's named `attach` command after they confirm.
 
 Without Brave, `playwright-cli open` needs `--browser=chromium` or a config
 that selects the bundled Chromium; the default channel is Google Chrome.

@@ -17,6 +17,9 @@
 - Work solo unless asked to delegate. Give subagents these rules explicitly,
   forbid Git writes and further delegation, and tell them to leave parallel
   work alone. Verify their diffs and results yourself.
+- On nspawn (`systemd-detect-virt --container` prints `systemd-nspawn`),
+  load `playwright-cli` before any browser tool, including `chrome-devtools`.
+  Follow its Google Chrome setup on the Mac.
 - Ask before deleting data or branches, publishing, sending messages, changing
   shared infrastructure, or taking other irreversible or external actions.
   Don't ask twice for the same authorization. The Git exceptions are below.
